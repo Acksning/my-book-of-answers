@@ -1,69 +1,56 @@
-# My Book of Answers · 个人定制版《答案之书》Skill
+# 属于你自己的《答案之书》 · Your Own Book of Answers
 
 <p align="center">
-  <a href="#中文介绍">中文</a> · <a href="#english">English</a>
+  <a href="#中文">中文</a> · <a href="#english">English</a>
 </p>
 
 ---
 
-<a id="中文介绍"></a>
+<a id="中文"></a>
 
-## 中文介绍
+> **市面上的《答案之书》写的是别人的道理；这一本，每一页都是你真实说过的话。**
+>
+> 迷茫、内耗、拿不定主意的时候，闭上眼睛默念你的问题，按住封面翻开一页——让过去某个清醒时刻的自己，接住此刻的你。
 
-> **零打断、一键直出**：装好这个 Skill，对你的 AI 助手说一句「帮我生成我的答案之书」，它就会自动从你的日记、笔记或微信记录里捞出你**真实说过的话**，后台静默完成质量评分筛选，直接交付一个**可离线双击打开、可直接发给朋友玩的精装《答案之书》单文件 HTML**。
+### ✨ 你会拿到一本怎样的书？
 
-### ✨ 设计理念：先拿到好玩的成品，再按需微调
+装好这个 Skill，对你的 AI 助手说一句 **「帮我生成属于我自己的答案之书」**，不需要繁琐配置，直接拿到一个**双击就能离线打开、也能直接发给朋友玩的精装翻书 HTML**：
 
-很多 Skill 一上来就抛出一堆问卷盘问，中途还要让用户逐行审批几十句清单——大多数人还没看到成品就关掉了。
+- **每一页都是你亲口说过的话**：从你过往的日记、笔记或聊天里自动挑出最有力量、最像你的句子，保留原味，不写一句 AI 鸡汤。
+- **实体精装书的翻阅仪式感**：经典午夜蓝烫金硬壳、3D 翻开与合上动效、文字真正“印”在翻动纸页上的双跨页手感，配上轻脆的纸张翻页声。
+- **角落藏着它的来处**：翻开时只留一片干净的留白与一句话；好奇自己当年为什么说出这句，点一下右下角「出处」，它的日期与来源才会轻轻浮现。
+- **一键把这一页分享给朋友**：点「分享这页」立刻预览高清典藏书页卡片，桌面端一键**复制图片**直接粘贴进微信/飞书，或保存高清图发朋友圈。
+- **完全属于你的名字与风格**：默认生成「`你的名字` 的答案之书」，玩完随时可以让助手帮你换封面色调（午夜蓝 / 暗酒红 / 温润棉麻）或增删书页。
 
-这个 Skill 反过来设计：
-- **开箱即最佳品味**：默认采用传统午夜蓝烫金硬壳封面 +「轻量去口水词顺句」+ 三层质量评分漏斗，不中途打断用户，直接交付高完成度成品；
-- **玩完随时可定制**：拿到书翻几页之后，如果你想换封面颜色（暗酒红 / 温润棉麻）、改书名、改成一字不改原话，或者查看完整句库删改某几页，直接对 Agent 说一声即可。
+---
 
-### 🎯 核心特性
+### 🌱 关键一步：让你的 Agent 看见真实的你
 
-- **100% 真实原话**：严格只采本人发出的内容，自动过滤书摘、小说台词、他人发言与 AI 生成文案。
-- **后台静默三层评分漏斗**：
-  1. **3 条一票否决红线**：非本人发出、含隐私人名、被单一生活琐事绑死 → 直接淘汰；
-  2. **四维 20 分质量评分**（去语境独立性 / 万用投射力 / 活人感与锋芒 / 停顿与回味感，≥ 15 分入选）；
-  3. **四类签型均衡配比**：行动签（推一把）× 刹车签（慢下来）× 松绑签（给宽慰）× 视角签（换角度）。
-- **单文件离线精装 HTML 成品**：
-  - 支持自定义名字（如 `阿宁的答案之书`），留空则为纯粹的 `答案之书`；
-  - 3D 精装硬壳 180° 翻开与合上动效 + 字直接“印”在翻动纸页上的双跨页物理翻页 + 纸张翻页音效；
-  - 角落默认隐藏的「出处」小开关（想看这句话原本出自哪天、哪里时再点开）；
-  - **「分享这页」预览弹窗**：可切换卡片是否附带出处，支持桌面端**一键复制高清书页图（直接 Ctrl+V 粘贴到微信/飞书）**、下载 900×1200 高清 PNG 或复制文字。
+这本书之所以惊艳，全靠你自己的真实文字。**你给 Agent 开放的信息源越丰富，翻出来的每一页就越像你、越容易在某个瞬间击中你自己。**
 
-### 🚀 快速开始
+你可以用下面任意一种方式，把自己的文字接给你的 Agent：
 
-#### 方式一：作为 AI Agent Skill 安装（推荐）
-兼容 Claude Code / Cursor / Antigravity / OpenClaw 等支持 `SKILL.md` 的 Agent：
+- **连接本地笔记与知识库**：直接把你的 Obsidian 仓库、Markdown 日记文件夹、Flomo / 语雀 / Notion 导出目录开放给 Agent 读取；
+- **连接你的日常对话记录**：比如作者本人就是通过微信 MCP 接入了本地聊天记录（仅读取**自己发出**的消息），把平时跟朋友聊天时脱口而出的真实洞察、吐槽和宽慰全都沉淀进了书里；
+- **没有接任何工具也能玩**：直接把你的年终总结、备忘录碎碎念或几段旧日记粘贴进对话框，一样能立刻生成。
+
+> 💡 **强烈建议**：不妨借这个机会，让你的 Agent 多接入几个你平时真正记录生活的地方（笔记库、日记、聊天记录）。信息源越完整，这本《答案之书》的“含你量”就越高，成品效果会远超你的想象。
+
+---
+
+### 🚀 30 秒开始
+
+#### 1. 安装 Skill（支持 Claude Code / Cursor / Antigravity / OpenClaw 等）
 
 ```bash
 git clone https://github.com/Acksning/my-book-of-answers.git ~/.agents/skills/my-book-of-answers
 ```
 
-安装后直接对你的 Agent 说：
-> **「帮我生成我的答案之书」**
+#### 2. 对你的 Agent 说一句话
 
-Agent 会自动读取你授权的笔记/日记/聊天记录，静默筛选并直接交给你一个可以双击打开的 `.html` 成品文件。
+> **「帮我生成属于我自己的答案之书」**
 
-#### 方式二：直接用命令行脚本打包 HTML
-仅需 Python 3，零第三方依赖：
-
-```bash
-python scripts/build_book_html.py \
-  --input assets/sample-quotes.json \
-  --owner "阿宁" \
-  --theme navy \
-  --output "阿宁的答案之书.html"
-```
-
-| 参数 | 说明 | 默认 / 可选值 |
-| :--- | :--- | :--- |
-| `--input` | 原话库 JSON 文件路径（必填） | 含 `page`、`text`、`source` 的 JSON 数组 |
-| `--owner` | 封面定制名字（可选） | 留空为纯《答案之书》，填 `阿宁` 则为《阿宁的答案之书》 |
-| `--theme` | 精装封面色调（可选） | `navy`（默认午夜蓝） / `burgundy`（暗酒红） / `linen`（温润棉麻） |
-| `--output` | 输出的单文件 HTML 路径（必填） | 如 `我的答案之书.html` |
+稍等片刻，直接双击打开它交给你的一份 `.html` 文件，闭上眼，默念一个问题，翻开属于你的第一页。
 
 ---
 
@@ -71,72 +58,51 @@ python scripts/build_book_html.py \
 
 ## English
 
-> **Zero-friction, one-click personal artifact**: Install this Agent Skill and tell your AI assistant *"Make my own Book of Answers"*. It silently mines **real sentences you have actually written or said** from your local notes, diaries, or self-sent chat messages, filters them through a built-in quality scoring funnel, and delivers a **single, offline-ready, shareable HTML hardcover Book of Answers** you can open and flip immediately.
+> **Ordinary *Books of Answers* are filled with someone else's clichés. In this one, every single page is something you actually said.**
+>
+> Whenever you feel stuck, torn, or overwhelmed, close your eyes, ask your question silently, and flip open a page—let a past version of yourself catch you at the exact right moment.
 
-### ✨ Philosophy: Opinionated Taste First, Customize Later
+### ✨ What You Get
 
-Most skills interrupt users with multi-step questionnaires and long approval tables before delivering anything tangible. This skill flips the experience:
+Install this Skill and tell your AI assistant **"Generate my own Book of Answers"**. No long forms, no tedious setup—you immediately receive a **single, offline-ready hardcover HTML book** you can open locally or send straight to friends:
 
-- **Great defaults out of the box**: Classic midnight-navy & gold-foil hardcover, light oral-filler cleanup (keeping your authentic voice intact), and a silent 3-layer quality funnel—delivering a polished, playable HTML book in one shot.
-- **Customize only when you want**: After flipping through your book, you can ask your agent anytime to switch cover themes (`navy` / `burgundy` / `linen`), customize the owner name, inspect/edit specific pages, or switch to strictly unedited verbatim mode.
+- **100% Your Own Real Words**: Curated purely from what *you* have actually written or said—keeping your real voice intact, with zero generic AI platitudes.
+- **Tactile Hardcover Ritual**: Classic midnight-navy & antique gold-foil cover, 3D opening/closing motion, text printed directly on turning ivory pages, and subtle paper-turn sound effects.
+- **Hidden Origin Footnote**: Each open page stays clean and quiet. Tap **Source** in the corner only when you want to see which day and moment your past self said it.
+- **One-Click Shareable Page Card**: Preview a high-resolution vintage book-page card, **copy the image directly** to paste into chat on desktop, or download it as a PNG.
+- **Customizable Anytime**: Personalized with your name on the cover, and easy to restyle anytime (`navy` / `burgundy` / `linen`) just by asking your agent.
 
-### 🎯 Highlights
+---
 
-- **100% Real Self-Authored Quotes**: Strictly filters for your own words—automatically rejecting book excerpts, novel quotes, other people's messages, and AI-generated text.
-- **Silent 3-Layer Quality Scoring Funnel**:
-  1. **3 Hard Veto Rules**: Not self-authored, contains private names/sensitive info, or locked to a hyper-specific errand → dropped immediately.
-  2. **4-Dimension 20-Point Rubric** (Standalone clarity / Universal resonance / Authentic human voice / Pause & reflection; ≥ 15 passes).
-  3. **4-Archetype Balance**: Action (nudge forward) × Brake (slow down) × Relief (let go) × Perspective (reframe).
-- **Standalone Offline HTML Deliverable (Zero External Dependencies)**:
-  - Customizable book title (e.g., `Aning's Book of Answers` / `阿宁的答案之书`) or pure `The Book of Answers`.
-  - 3D 180° hardcover opening & closing animation + true printed-on-paper page-flip physics + Web Audio paper-rustle sound.
-  - Discreet hidden **Source** toggle (off by default to preserve whitespace & mystery).
-  - **Share Card Preview Modal**: Preview a 900×1200 vintage book-page card, toggle whether to include the source date, **one-click Copy Image** (paste directly into WeChat / Slack / Lark on desktop), download PNG, or copy text.
+### 🌱 The Secret to Magic: Open Up Your Own Sources
 
-### 🚀 Quick Start
+Because every page comes from your real life, **the richer the personal sources you connect to your Agent, the more uncanny and moving your book will feel.**
 
-#### Option 1: Install as an AI Agent Skill (Recommended)
-Compatible with Claude Code, Cursor, Antigravity, OpenClaw, and other `SKILL.md`-compatible agents:
+Here is how you can feed your own voice to your Agent:
+
+- **Local Notes & Knowledge Bases**: Point your Agent to your Obsidian vault, Markdown diary folders, or exports from Notion / Flomo / Apple Notes.
+- **Your Own Chat History**: For example, the author connected local WeChat history via an MCP server (reading **only self-sent messages**) to capture candid everyday insights spoken to friends.
+- **No Integrations Yet? No Problem**: Simply paste a few annual reviews, journal entries, or raw notes directly into the chat to get started right away.
+
+> 💡 **Tip**: Encourage your Agent to connect to more of the places where you genuinely think and speak. The more of your real voice it can reach, the more astonishing your finished *Book of Answers* will be.
+
+---
+
+### 🚀 Get Started in 30 Seconds
+
+#### 1. Install the Skill (Claude Code / Cursor / Antigravity / OpenClaw & more)
 
 ```bash
 git clone https://github.com/Acksning/my-book-of-answers.git ~/.agents/skills/my-book-of-answers
 ```
 
-Then simply tell your agent:
-> **"Generate my own Book of Answers"** (or **"帮我生成我的答案之书"**)
+#### 2. Say one sentence to your Agent
 
-#### Option 2: Run the Standalone HTML Builder Directly
-Requires only Python 3 (zero third-party packages):
+> **"Generate my own Book of Answers"**
 
-```bash
-python scripts/build_book_html.py \
-  --input assets/sample-quotes.json \
-  --owner "Aning" \
-  --theme navy \
-  --output "my-book-of-answers.html"
-```
-
-| Flag | Description | Default / Options |
-| :--- | :--- | :--- |
-| `--input` | Path to quotes JSON file (required) | JSON array of `{ page, text, source }` |
-| `--owner` | Custom owner name on cover (optional) | Empty for pure Book of Answers |
-| `--theme` | Hardcover visual theme (optional) | `navy` (default) / `burgundy` / `linen` |
-| `--output` | Output single-file HTML path (required) | e.g., `my-book-of-answers.html` |
+Open the generated `.html` file in any browser, close your eyes, hold a question in mind, and flip to your page.
 
 ---
-
-## 📦 Repository Structure
-
-```text
-my-book-of-answers/
-├── SKILL.md                    # Agent Skill specification (zero-friction defaults + 3-layer funnel)
-├── scripts/
-│   └── build_book_html.py      # Zero-dependency single-file HTML generator
-├── assets/
-│   └── sample-quotes.json      # Example quotes schema
-├── README.md
-└── LICENSE
-```
 
 ## 📄 License
 
