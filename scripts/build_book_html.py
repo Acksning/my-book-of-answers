@@ -56,6 +56,34 @@ THEMES = {
         "ribbon_mid": "#912933",
         "ribbon_bot": "#5E161D",
     },
+    "obsidian": {
+        "page_bg": "#F4F1EA",
+        "cover_bg": "#18191D",
+        "cover_grad": "radial-gradient(ellipse at 30% 18%, rgba(56, 58, 66, 0.45) 0%, rgba(14, 15, 18, 0.95) 78%)",
+        "cover_border": "#33363E",
+        "accent": "#DFC99E",
+        "accent_soft": "rgba(223, 201, 158, 0.72)",
+        "btn_bg": "#18191D",
+        "btn_hover": "#2A2C33",
+        "btn_text": "#F2E5C9",
+        "ribbon_top": "#8C222C",
+        "ribbon_mid": "#A22B36",
+        "ribbon_bot": "#66171E",
+    },
+    "slate": {
+        "page_bg": "#F4F1EA",
+        "cover_bg": "#162634",
+        "cover_grad": "radial-gradient(ellipse at 30% 20%, rgba(45, 76, 104, 0.55) 0%, rgba(14, 24, 34, 0.93) 78%)",
+        "cover_border": "#2D475E",
+        "accent": "#D0BA88",
+        "accent_soft": "rgba(208, 186, 136, 0.72)",
+        "btn_bg": "#162634",
+        "btn_hover": "#20364A",
+        "btn_text": "#EFE1BE",
+        "ribbon_top": "#7B2028",
+        "ribbon_mid": "#912933",
+        "ribbon_bot": "#5E161D",
+    },
 }
 
 
@@ -781,6 +809,138 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .answer-text { font-size: 19px; }
       .cover-title { font-size: 34px; }
     }
+
+    /* ================= 立式书脊藏书架（其他人的答案之书） ================= */
+    .shelf-section {
+      width: 100%;
+      max-width: 780px;
+      margin: 26px auto 12px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(138, 118, 86, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .shelf-section.hidden { display: none; }
+    .shelf-header {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+    .shelf-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #2B251E;
+      letter-spacing: 0.08em;
+    }
+    .shelf-meta {
+      font-size: 11px;
+      color: #7D7262;
+    }
+    .shelf-spines {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px 10px 2px;
+      position: relative;
+      z-index: 2;
+    }
+    .shelf-bookend {
+      width: 10px;
+      height: 104px;
+      border-radius: 3px 0 0 0;
+      background: linear-gradient(90deg, #5C4630 0%, #7C6042 45%, #4A3724 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .shelf-bookend.right {
+      border-radius: 0 3px 0 0;
+      background: linear-gradient(90deg, #4A3724 0%, #7C6042 55%, #5C4630 100%);
+    }
+    .spine-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .spine-btn:hover { transform: translateY(-16px); }
+    .spine-btn.active { transform: translateY(-11px); }
+    .spine-btn.active:hover { transform: translateY(-18px); }
+    .spine-pages-top {
+      width: 88%;
+      height: 4px;
+      border-radius: 2px 2px 0 0;
+      margin-bottom: -1px;
+      background: linear-gradient(180deg, #ECE3CF 0%, #D4C7AE 100%);
+    }
+    .spine-body {
+      width: 100%;
+      flex: 1;
+      border-radius: 3px 3px 2px 2px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 11px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 2px 8px 16px -6px rgba(14, 22, 40, 0.45);
+      transition: box-shadow 0.22s ease;
+    }
+    .spine-btn.active .spine-body {
+      box-shadow: 0 0 0 1.5px #D4AF6A, 0 14px 24px -6px rgba(14, 22, 40, 0.55);
+    }
+    .spine-bands {
+      width: 74%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .spine-band-thick { height: 1.5px; opacity: 0.72; }
+    .spine-band-thin { height: 1px; opacity: 0.35; }
+    .spine-name {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      line-height: 1;
+      padding: 6px 0;
+    }
+    .spine-count {
+      font-size: 8.5px;
+      opacity: 0.8;
+    }
+    .shelf-plank-wrap {
+      width: 100%;
+      max-width: 540px;
+    }
+    .shelf-plank-top {
+      height: 10px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #C7A479 0%, #A98256 60%, #926D44 100%);
+      box-shadow: inset 0 2px 5px rgba(255, 244, 225, 0.28);
+    }
+    .shelf-plank-front {
+      height: 13px;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(180deg, #7C5A37 0%, #5E4226 70%, #4A331C 100%);
+      box-shadow: 0 14px 26px -6px rgba(28, 20, 12, 0.35);
+    }
+    @media (max-width: 600px) {
+      .shelf-bookend { display: none; }
+      .shelf-spines { gap: 4px; }
+    }
   </style>
 </head>
 <body class="theme-__THEME_KEY__">
@@ -896,10 +1056,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
                 <div>
                   <div class="cover-rule"></div>
-                  __OWNER_MARKUP__
+                  <p id="coverOwner" class="cover-owner serif">__OWNER_TEXT__</p>
                   <h1 class="cover-title gold-foil serif">答案之书</h1>
                   <div class="cover-rule"></div>
-                  <p class="cover-sub serif">默念所惑 · 随缘翻开</p>
+                  <p id="coverSub" class="cover-sub serif">默念所惑 · 随缘翻开</p>
                 </div>
 
                 <span id="coverCta" class="cover-cta mono">按住或点击翻开</span>
@@ -940,10 +1100,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div id="sourcePill" class="source-pill mono"></div>
         </div>
       </div>
+      <section id="shelfSection" class="shelf-section hidden" aria-label="其他人的答案之书">
+        <div class="shelf-header">
+          <span class="shelf-title serif">其他人的答案之书</span>
+          <span id="shelfMeta" class="shelf-meta"></span>
+        </div>
+        <div id="shelfSpines" class="shelf-spines"></div>
+        <div class="shelf-plank-wrap">
+          <div class="shelf-plank-top"></div>
+          <div class="shelf-plank-front"></div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer-tip mono">
-      <span>共收录 __TOTAL_PAGES__ 页真实原话 · 桌面端可按住 Space 寻觅答案</span>
+      <span id="footerCount">共收录 __TOTAL_PAGES__ 页真实原话 · 桌面端可按住 Space 寻觅答案</span>
       <a class="footer-link" href="https://github.com/Acksning/my-book-of-answers" target="_blank" rel="noopener noreferrer">制作属于你自己的答案之书 ↗</a>
     </footer>
   </div>
@@ -966,8 +1137,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </div>
 
   <script>
-    const BOOK_TITLE = __BOOK_TITLE_JSON__;
-    const ENTRIES = __ENTRIES_JSON__;
+    const THEMES_MAP = __THEMES_JSON__;
+    const BOOKS = __BOOKS_JSON__;
+    let activeBookIdx = 0;
+    let BOOK_TITLE = BOOKS[0].title;
+    let ENTRIES = BOOKS[0].entries;
 
     let isOpen = false;
     let currentIdx = 0;
@@ -1464,24 +1638,146 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     });
 
     // Init first page silently
+    const shelfEls = {
+      section: document.getElementById('shelfSection'),
+      spines: document.getElementById('shelfSpines'),
+      meta: document.getElementById('shelfMeta'),
+      coverOwner: document.getElementById('coverOwner'),
+      coverSub: document.getElementById('coverSub'),
+      footerCount: document.getElementById('footerCount'),
+    };
+
+    function applyBookTheme(themeKey) {
+      const t = THEMES_MAP[themeKey] || THEMES_MAP.navy;
+      const root = document.documentElement.style;
+      root.setProperty('--page-bg', t.page_bg);
+      root.setProperty('--cover-bg', t.cover_bg);
+      root.setProperty('--cover-grad', t.cover_grad);
+      root.setProperty('--cover-border', t.cover_border);
+      root.setProperty('--accent', t.accent);
+      root.setProperty('--accent-soft', t.accent_soft);
+      root.setProperty('--btn-bg', t.btn_bg);
+      root.setProperty('--btn-hover', t.btn_hover);
+      root.setProperty('--btn-text', t.btn_text);
+      root.setProperty('--ribbon-top', t.ribbon_top);
+      root.setProperty('--ribbon-mid', t.ribbon_mid);
+      root.setProperty('--ribbon-bot', t.ribbon_bot);
+      document.body.className = 'theme-' + themeKey;
+    }
+
+    function updateShelfMeta(idx) {
+      const b = BOOKS[idx] || BOOKS[activeBookIdx];
+      if (!b || !shelfEls.meta) return;
+      shelfEls.meta.textContent = `${b.title} · ${b.tagline || '默念所惑 · 随缘翻开'} · ${b.entries.length} 页`;
+    }
+
+    function selectBookFromShelf(idx) {
+      if (idx === activeBookIdx) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (isOpen) {
+        isOpen = false;
+        els.book.classList.remove('is-open');
+      }
+      activeBookIdx = idx;
+      const b = BOOKS[idx];
+      BOOK_TITLE = b.title;
+      ENTRIES = b.entries;
+      recentIndices.length = 0;
+      currentIdx = 0;
+      showSource = false;
+      document.title = b.title;
+      applyBookTheme(b.theme);
+      if (shelfEls.coverOwner) {
+        shelfEls.coverOwner.textContent = b.owner ? `${b.owner}的` : '';
+        shelfEls.coverOwner.style.display = b.owner ? '' : 'none';
+      }
+      if (shelfEls.coverSub) {
+        shelfEls.coverSub.textContent = b.tagline || '默念所惑 · 随缘翻开';
+      }
+      if (shelfEls.footerCount) {
+        shelfEls.footerCount.textContent = `共收录 ${b.entries.length} 页真实原话 · 桌面端可按住 Space 寻觅答案`;
+      }
+      renderPage(0, null);
+      syncOpenUI();
+      renderShelf();
+      playPaperSound('turn');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderShelf() {
+      if (!shelfEls.section || !shelfEls.spines || BOOKS.length <= 1) return;
+      shelfEls.section.classList.remove('hidden');
+      updateShelfMeta(activeBookIdx);
+      const heights = [198, 208, 192, 202, 212, 196];
+      const widths = [48, 46, 44, 44, 48, 44];
+      shelfEls.spines.innerHTML = '';
+
+      const leftEnd = document.createElement('div');
+      leftEnd.className = 'shelf-bookend';
+      shelfEls.spines.appendChild(leftEnd);
+
+      BOOKS.forEach((b, idx) => {
+        const t = THEMES_MAP[b.theme] || THEMES_MAP.navy;
+        const isLight = b.theme === 'linen';
+        const isSelected = idx === activeBookIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spine-btn' + (isSelected ? ' active' : '');
+        btn.style.width = widths[idx % widths.length] + 'px';
+        btn.style.height = heights[idx % heights.length] + 'px';
+        btn.title = `取下《${b.title}》`;
+        const nameSize = (b.owner || '答案').length >= 4 ? '12.5px' : '14.5px';
+        const nameColor = isLight ? '#4A371D' : '#F3DEAA';
+        btn.innerHTML = `
+          <div class="spine-pages-top"></div>
+          <div class="spine-body" style="background-color:${t.cover_bg};background-image:linear-gradient(90deg,rgba(0,0,0,0.28) 0%,rgba(255,255,255,0.09) 22%,rgba(255,255,255,0.02) 55%,rgba(0,0,0,0.34) 100%),${t.cover_grad};border-color:${t.cover_border};">
+            <div class="spine-bands">
+              <div class="spine-band-thick" style="background:${t.accent};"></div>
+              <div class="spine-band-thin" style="background:${t.accent};"></div>
+            </div>
+            <span class="spine-name serif" style="font-size:${nameSize};color:${nameColor};">${b.owner || '答案'}</span>
+            <div class="spine-bands" style="align-items:center;gap:4px;">
+              <span class="spine-count mono" style="color:${t.accent_soft};">${isSelected ? '●' : b.entries.length}</span>
+              <div class="spine-band-thin" style="width:100%;background:${t.accent};"></div>
+              <div class="spine-band-thick" style="width:100%;background:${t.accent};"></div>
+            </div>
+          </div>
+        `;
+        btn.addEventListener('mouseenter', () => updateShelfMeta(idx));
+        btn.addEventListener('mouseleave', () => updateShelfMeta(activeBookIdx));
+        btn.addEventListener('click', () => selectBookFromShelf(idx));
+        shelfEls.spines.appendChild(btn);
+      });
+
+      const rightEnd = document.createElement('div');
+      rightEnd.className = 'shelf-bookend right';
+      shelfEls.spines.appendChild(rightEnd);
+    }
+
+    if (shelfEls.coverOwner && !BOOKS[0].owner) {
+      shelfEls.coverOwner.style.display = 'none';
+    }
     renderPage(0, null);
     syncOpenUI();
+    renderShelf();
   </script>
 </body>
 </html>
 """
 
 
-def build_html(entries, owner="", theme_key="navy"):
-    theme = THEMES.get(theme_key, THEMES["navy"])
-    owner_clean = (owner or "").strip()
-    book_title = f"{owner_clean}的答案之书" if owner_clean else "答案之书"
-    owner_markup = (
-        f'<p class="cover-owner serif">{html.escape(owner_clean)}的</p>'
-        if owner_clean
-        else ""
-    )
+BUILTIN_MASTERS = [
+    ("zhang-yiming.json", "张一鸣", "navy", "逃逸平庸的重力"),
+    ("naval.json", "纳瓦尔", "linen", "平静是静止的幸福"),
+    ("steve-jobs.json", "乔布斯", "obsidian", "对一千件事说不"),
+    ("charlie-munger.json", "查理·芒格", "burgundy", "反过来想，总是反过来想"),
+    ("elon-musk.json", "马斯克", "slate", "物理定律是唯一规则"),
+]
 
+
+def _normalize_entries(entries):
     normalized = []
     for idx, item in enumerate(entries, start=1):
         text = str(item.get("text", "")).strip()
@@ -1494,14 +1790,67 @@ def build_html(entries, owner="", theme_key="navy"):
                 "source": str(item.get("source", "")).strip(),
             }
         )
+    return normalized
 
+
+def _load_builtin_masters(exclude_owner=""):
+    masters_dir = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "assets",
+        "masters",
+    )
+    if not os.path.isdir(masters_dir):
+        return []
+    result = []
+    for filename, owner, theme_key, tagline in BUILTIN_MASTERS:
+        if exclude_owner and owner == exclude_owner:
+            continue
+        path = os.path.join(masters_dir, filename)
+        if not os.path.isfile(path):
+            continue
+        with open(path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        entries = _normalize_entries(raw)
+        if entries:
+            result.append(
+                {
+                    "owner": owner,
+                    "title": f"{owner}的答案之书",
+                    "theme": theme_key,
+                    "tagline": tagline,
+                    "entries": entries,
+                }
+            )
+    return result
+
+
+def build_html(entries, owner="", theme_key="navy", include_shelf=True):
+    safe_theme = theme_key if theme_key in THEMES else "navy"
+    theme = THEMES[safe_theme]
+    owner_clean = (owner or "").strip()
+    book_title = f"{owner_clean}的答案之书" if owner_clean else "答案之书"
+    owner_text = f"{html.escape(owner_clean)}的" if owner_clean else ""
+
+    normalized = _normalize_entries(entries)
     if not normalized:
         raise ValueError("输入文件中没有有效的句子（至少需要 1 条包含 text 的记录）。")
+
+    books = [
+        {
+            "owner": owner_clean,
+            "title": book_title,
+            "theme": safe_theme,
+            "tagline": "默念所惑 · 随缘翻开",
+            "entries": normalized,
+        }
+    ]
+    if include_shelf:
+        books.extend(_load_builtin_masters(exclude_owner=owner_clean))
 
     out = HTML_TEMPLATE
     replacements = {
         "__PAGE_TITLE__": html.escape(book_title),
-        "__THEME_KEY__": theme_key if theme_key in THEMES else "navy",
+        "__THEME_KEY__": safe_theme,
         "__PAGE_BG__": theme["page_bg"],
         "__COVER_BG__": theme["cover_bg"],
         "__COVER_GRAD__": theme["cover_grad"],
@@ -1514,35 +1863,42 @@ def build_html(entries, owner="", theme_key="navy"):
         "__RIBBON_TOP__": theme["ribbon_top"],
         "__RIBBON_MID__": theme["ribbon_mid"],
         "__RIBBON_BOT__": theme["ribbon_bot"],
-        "__OWNER_MARKUP__": owner_markup,
+        "__OWNER_TEXT__": owner_text,
         "__TOTAL_PAGES__": str(len(normalized)),
-        "__BOOK_TITLE_JSON__": json.dumps(book_title, ensure_ascii=False),
-        "__ENTRIES_JSON__": json.dumps(normalized, ensure_ascii=False).replace("</", "<\\/"),
+        "__THEMES_JSON__": json.dumps(THEMES, ensure_ascii=False).replace("</", "<\\/"),
+        "__BOOKS_JSON__": json.dumps(books, ensure_ascii=False).replace("</", "<\\/"),
     }
     for k, v in replacements.items():
         out = out.replace(k, v)
-    return out, len(normalized), book_title
+    return out, len(normalized), book_title, len(books)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="生成个人定制版单文件《答案之书》HTML")
+    parser = argparse.ArgumentParser(description="生成个人定制版单文件《答案之书》HTML（默认内置其他人的答案之书立式书脊藏书架）")
     parser.add_argument("--input", required=True, help="原话库 JSON 文件路径")
     parser.add_argument("--owner", default="", help="自定义主人名字（如：阿宁），留空则为纯《答案之书》")
-    parser.add_argument("--theme", default="navy", choices=list(THEMES.keys()), help="封面风格：navy / burgundy / linen")
+    parser.add_argument("--theme", default="navy", choices=list(THEMES.keys()), help="封面风格：navy / burgundy / linen / obsidian / slate")
+    parser.add_argument("--no-shelf", action="store_true", help="关闭底部「其他人的答案之书」立式书脊藏书架，仅生成纯净单本")
     parser.add_argument("--output", required=True, help="输出的独立 HTML 文件路径")
     args = parser.parse_args()
 
     with open(args.input, "r", encoding="utf-8") as f:
         entries = json.load(f)
 
-    html_content, count, title = build_html(entries, owner=args.owner, theme_key=args.theme)
+    html_content, count, title, total_books = build_html(
+        entries,
+        owner=args.owner,
+        theme_key=args.theme,
+        include_shelf=not args.no_shelf,
+    )
     out_dir = os.path.dirname(os.path.abspath(args.output))
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as f:
         f.write(html_content)
 
-    print(f"OK: 已生成《{title}》（共 {count} 页） -> {os.path.abspath(args.output)}")
+    shelf_note = f" + 藏书架共 {total_books} 册" if total_books > 1 else ""
+    print(f"OK: 已生成《{title}》（共 {count} 页{shelf_note}） -> {os.path.abspath(args.output)}")
 
 
 if __name__ == "__main__":

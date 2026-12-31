@@ -20,7 +20,8 @@
 - **实体精装书的翻阅仪式感**：经典午夜蓝烫金硬壳、3D 翻开与合上动效、文字真正“印”在翻动纸页上的双跨页手感，配上轻脆的纸张翻页声。
 - **角落藏着它的来处**：翻开时只留一片干净的留白与一句话；好奇自己当年为什么说出这句，点一下右下角「出处」，它的日期与来源才会轻轻浮现。
 - **一键把这一页分享给朋友**：点「分享这页」立刻预览高清典藏书页卡片，桌面端一键**复制图片**直接粘贴进微信/飞书，或保存高清图发朋友圈。
-- **完全属于你的名字与风格**：默认生成「`你的名字` 的答案之书」，玩完随时可以让助手帮你换封面色调（午夜蓝 / 暗酒红 / 温润棉麻）或增删书页。
+- **底部自带「其他人的答案之书」立式书脊藏书架**：生成你自己的书时，底部默认并排陈列着**张一鸣、纳瓦尔、乔布斯、查理·芒格、马斯克** 5 册一手原话精装书脊——点任意一根书脊即可取下翻阅、一键切换整本封面与句库（如需纯净单本，传 `--no-shelf` 即可）。
+- **完全属于你的名字与风格**：默认生成「`你的名字` 的答案之书」，玩完随时可以让助手帮你换封面色调（午夜蓝 / 暗酒红 / 温润棉麻 / 曜石黑 / 深空钢蓝）或增删书页。
 
 ---
 
@@ -70,7 +71,8 @@ Install this Skill and tell your AI assistant **"Generate my own Book of Answers
 - **Tactile Hardcover Ritual**: Classic midnight-navy & antique gold-foil cover, 3D opening/closing motion, text printed directly on turning ivory pages, and subtle paper-turn sound effects.
 - **Hidden Origin Footnote**: Each open page stays clean and quiet. Tap **Source** in the corner only when you want to see which day and moment your past self said it.
 - **One-Click Shareable Page Card**: Preview a high-resolution vintage book-page card, **copy the image directly** to paste into chat on desktop, or download it as a PNG.
-- **Customizable Anytime**: Personalized with your name on the cover, and easy to restyle anytime (`navy` / `burgundy` / `linen`) just by asking your agent.
+- **Built-in "Other People's Books of Answers" Spine Shelf**: Below your own book sits a wooden bookshelf of vertical hardcover spines featuring firsthand curated books from **Zhang Yiming, Naval Ravikant, Steve Jobs, Charlie Munger, and Elon Musk**—click any spine to pull it off the shelf and flip through (pass `--no-shelf` for a single-book build).
+- **Customizable Anytime**: Personalized with your name on the cover, and easy to restyle anytime (`navy` / `burgundy` / `linen` / `obsidian` / `slate`) just by asking your agent.
 
 ---
 
