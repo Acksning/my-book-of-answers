@@ -653,6 +653,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: #9A9080;
       letter-spacing: 0.04em;
       text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+    .footer-link {
+      color: #6B6254;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(154, 144, 128, 0.5);
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+    .footer-link:hover {
+      color: #162038;
+      text-decoration-color: #162038;
     }
 
     /* Share preview modal */
@@ -927,7 +943,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </main>
 
     <footer class="footer-tip mono">
-      共收录 __TOTAL_PAGES__ 页真实原话 · 桌面端可按住 Space 寻觅答案
+      <span>共收录 __TOTAL_PAGES__ 页真实原话 · 桌面端可按住 Space 寻觅答案</span>
+      <a class="footer-link" href="https://github.com/Acksning/my-book-of-answers" target="_blank" rel="noopener noreferrer">制作属于你自己的答案之书 ↗</a>
     </footer>
   </div>
 
