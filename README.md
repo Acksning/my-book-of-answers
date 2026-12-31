@@ -1,7 +1,7 @@
 # 属于你自己的《答案之书》 · Your Own Book of Answers
 
 <p align="center">
-  <a href="#中文">中文</a> · <a href="#english">English</a>
+  <a href="https://acksning.github.io/my-book-of-answers/"><strong>👉 在线直接试玩（独立体验页）</strong></a> · <a href="#中文">中文</a> · <a href="#english">English</a>
 </p>
 
 ---
@@ -11,6 +11,8 @@
 > **市面上的《答案之书》写的是别人的道理；这一本，每一页都是你真实说过的话。**
 >
 > 迷茫、内耗、拿不定主意的时候，闭上眼睛默念你的问题，按住封面翻开一页——让过去某个清醒时刻的自己，接住此刻的你。
+>
+> 🎁 **先玩再装**：直接点开 [在线独立试玩页](https://acksning.github.io/my-book-of-answers/)，或下载仓库后直接双击根目录的 `index.html`（内置作者样书 + 底部 5 位大佬立式书脊藏书架），体验完再让你的 AI 生成属于你自己的那一本。
 
 ### ✨ 你会拿到一本怎样的书？
 
@@ -62,6 +64,8 @@ git clone https://github.com/Acksning/my-book-of-answers.git ~/.agents/skills/my
 > **Ordinary *Books of Answers* are filled with someone else's clichés. In this one, every single page is something you actually said.**
 >
 > Whenever you feel stuck, torn, or overwhelmed, close your eyes, ask your question silently, and flip open a page—let a past version of yourself catch you at the exact right moment.
+>
+> 🎁 **Try it first**: Open the [standalone live demo](https://acksning.github.io/my-book-of-answers/), or simply double-click `index.html` after downloading the repo (includes the author's sample book + 5 master Books of Answers on the bookshelf below).
 
 ### ✨ What You Get
 

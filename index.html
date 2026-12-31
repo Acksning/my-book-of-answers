@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿宁的答案之书</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page-bg: #F4F1EA;
+      --cover-bg: #151E34;
+      --cover-grad: radial-gradient(ellipse at 30% 20%, rgba(44, 63, 108, 0.55) 0%, rgba(13, 20, 36, 0.88) 76%);
+      --cover-border: #2C3B60;
+      --accent: #D4AF6A;
+      --accent-soft: rgba(212, 175, 106, 0.72);
+      --btn-bg: #162038;
+      --btn-hover: #1E2C4D;
+      --btn-text: #F3DEAA;
+      --ribbon-top: #7B2028;
+      --ribbon-mid: #912933;
+      --ribbon-bot: #5E161D;
+      --page-w: 346px;
+      --page-h: 478px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--page-bg);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.65), transparent 55%),
+        linear-gradient(to right, rgba(28, 25, 23, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 25, 23, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      color: #24201B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .app {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px 28px;
+    }
+
+    /* Top bar */
+    .topbar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: #8A8173;
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(168, 155, 134, 0.45);
+      color: #6B6254;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sound-btn:hover { border-color: #6B6254; color: #24201B; }
+
+    /* Center stage */
+    .stage-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0 12px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #7A7164;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+      text-align: center;
+      min-height: 20px;
+      transition: opacity 0.25s ease;
+    }
+
+    .book-viewport {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1800px;
+      min-height: var(--page-h);
+      width: 100%;
+    }
+
+    /* Book cloth & foil */
+    .linen-cover {
+      background-color: var(--cover-bg);
+      background-image:
+        var(--cover-grad),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.024) 0px, rgba(255,255,255,0.024) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px);
+    }
+
+    .gold-foil {
+      background: linear-gradient(135deg, #F5E3B3 0%, var(--accent) 42%, #AE8237 70%, #F0D99E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+    }
+
+    .theme-linen .gold-foil {
+      background: none;
+      -webkit-text-fill-color: #4A3820;
+      color: #4A3820;
+      filter: none;
+    }
+
+    /* 3D Book Assembly */
+    .book-assembly {
+      position: relative;
+      width: calc(var(--page-w) * 2);
+      height: var(--page-h);
+      transform-style: preserve-3d;
+      transform: translateX(calc(var(--page-w) * -0.5));
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .book-assembly.is-open {
+      transform: translateX(0);
+    }
+
+    /* Hardcover backing board around open spread */
+    .hardcover-board {
+      position: absolute;
+      inset: -7px;
+      border-radius: 10px;
+      border: 1px solid var(--cover-border);
+      box-shadow: 0 28px 56px -18px rgba(14, 20, 36, 0.42);
+      opacity: 0;
+      transition: opacity 0.65s ease;
+      pointer-events: none;
+    }
+    .book-assembly.is-open .hardcover-board {
+      opacity: 1;
+    }
+
+    /* Ribbon bookmark */
+    .ribbon {
+      position: absolute;
+      left: 50%;
+      bottom: -36px;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--ribbon-top), var(--ribbon-mid), var(--ribbon-bot));
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: opacity 0.4s ease 0.35s;
+      pointer-events: none;
+    }
+    .book-assembly.is-open .ribbon {
+      opacity: 1;
+    }
+
+    /* Paper edges on right when closed */
+    .closed-edges {
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: calc(var(--page-w) * 2 - 2px);
+      width: 13px;
+      border-radius: 0 4px 4px 0;
+      border: 1px solid #C9BC9E;
+      border-left: none;
+      background-color: #EFE7D5;
+      background-image: repeating-linear-gradient(to right, rgba(60,44,24,0.14) 0px, rgba(60,44,24,0.14) 1px, transparent 1px, transparent 3px);
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .book-assembly.is-open .closed-edges {
+      opacity: 0;
+    }
+
+    /* Ivory inside pages */
+    .page-slot {
+      position: absolute;
+      top: 0;
+      width: var(--page-w);
+      height: var(--page-h);
+      overflow: hidden;
+    }
+
+    .page-left {
+      left: 0;
+      background-color: #F6F0E2;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.28) 0%, transparent 12%, transparent 86%, rgba(45, 32, 16, 0.14) 97%, rgba(30, 20, 10, 0.24) 100%),
+        radial-gradient(ellipse at 45% 40%, rgba(255, 253, 248, 0.55) 0%, rgba(235, 225, 205, 0.35) 100%);
+      border-right: 1px solid rgba(214, 201, 176, 0.78);
+    }
+
+    .page-slot.page-left {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.06s ease 0s;
+    }
+
+    .book-assembly.is-open .page-slot.page-left {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.12s ease 0.42s;
+    }
+
+    .page-right {
+      left: var(--page-w);
+      background-color: #F8F3E6;
+      background-image:
+        linear-gradient(to right, rgba(30, 20, 10, 0.22) 0%, rgba(45, 32, 16, 0.10) 4%, transparent 14%, transparent 92%, rgba(45, 32, 16, 0.06) 100%),
+        radial-gradient(ellipse at 55% 42%, rgba(255, 254, 250, 0.6) 0%, rgba(238, 228, 208, 0.32) 100%);
+      cursor: pointer;
+    }
+
+    .page-inner-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(199, 179, 142, 0.48);
+      pointer-events: none;
+    }
+    .page-inner-frame::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(199, 179, 142, 0.22);
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 38px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .page-kicker {
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      color: rgba(154, 137, 107, 0.74);
+      text-transform: uppercase;
+    }
+
+    .left-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      opacity: 0.55;
+    }
+
+    .left-page-label {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: #8B7858;
+    }
+
+    .page-folio {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: #8F7D60;
+    }
+
+    .answer-text {
+      font-size: 21px;
+      font-weight: 500;
+      color: #241F18;
+      line-height: 1.9;
+      letter-spacing: 0.04em;
+      max-width: 14.5em;
+      text-shadow: 0 1px 0 rgba(255, 252, 244, 0.65);
+    }
+
+    .folio-rule {
+      width: 32px;
+      height: 1px;
+      background: rgba(199, 179, 142, 0.65);
+      margin-bottom: 8px;
+    }
+
+    /* Front Cover (Hinged at Spine) */
+    .front-cover-leaf {
+      position: absolute;
+      top: 0;
+      left: var(--page-w);
+      width: var(--page-w);
+      height: var(--page-h);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 20;
+      cursor: pointer;
+    }
+
+    .book-assembly.is-open .front-cover-leaf {
+      transform: rotateY(-180deg);
+      pointer-events: none;
+    }
+
+    .cover-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .cover-front {
+      border-radius: 4px 10px 10px 4px;
+      border: 1px solid var(--cover-border);
+      box-shadow: 0 24px 48px -14px rgba(14, 22, 40, 0.45);
+      overflow: hidden;
+    }
+
+    .cover-back {
+      transform: rotateY(180deg);
+      overflow: hidden;
+    }
+
+    .cover-spine-shadow {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 28px;
+      background: linear-gradient(to right, rgba(10, 15, 29, 0.75), rgba(36, 50, 84, 0.35), transparent);
+      border-right: 1px solid rgba(212, 175, 106, 0.2);
+      pointer-events: none;
+    }
+
+    .theme-linen .cover-spine-shadow {
+      background: linear-gradient(to right, rgba(120, 100, 72, 0.28), rgba(160, 140, 110, 0.12), transparent);
+      border-right-color: rgba(122, 93, 51, 0.22);
+    }
+
+    .cover-frame {
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      right: 16px;
+      left: 36px;
+      border: 1px solid var(--accent-soft);
+      pointer-events: none;
+    }
+    .cover-frame::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid var(--accent-soft);
+      opacity: 0.45;
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 44px 24px 40px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .cover-owner {
+      font-size: 13px;
+      letter-spacing: 0.38em;
+      padding-left: 0.38em;
+      color: var(--accent);
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .cover-title {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      line-height: 1.25;
+    }
+
+    .cover-rule {
+      width: 42px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      margin: 14px auto;
+      opacity: 0.85;
+    }
+
+    .cover-sub {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--accent-soft);
+    }
+
+    .cover-cta {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--accent-soft);
+    }
+
+    /* Turning page leaf animation inside open spread — text printed directly on turning paper */
+    .turning-leaf {
+      position: absolute;
+      top: 0;
+      left: var(--page-w);
+      width: var(--page-w);
+      height: var(--page-h);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      z-index: 15;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform;
+    }
+
+    .turning-leaf.flip-next {
+      opacity: 1;
+      visibility: visible;
+      animation: pageFlipNext 0.64s cubic-bezier(0.28, 0.08, 0.22, 1) forwards;
+    }
+
+    .turning-leaf.flip-prev {
+      opacity: 1;
+      visibility: visible;
+      animation: pageFlipPrev 0.64s cubic-bezier(0.28, 0.08, 0.22, 1) forwards;
+    }
+
+    .turning-leaf .turn-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+    }
+
+    .turning-leaf.flip-next .turn-shade-front,
+    .turning-leaf.flip-prev .turn-shade-front {
+      background: linear-gradient(to left, rgba(24, 16, 8, 0.20) 0%, rgba(24, 16, 8, 0.05) 35%, transparent 75%);
+      animation: shadePulse 0.64s ease forwards;
+    }
+
+    .turning-leaf.flip-next .turn-shade-back,
+    .turning-leaf.flip-prev .turn-shade-back {
+      background: linear-gradient(to right, rgba(24, 16, 8, 0.20) 0%, rgba(24, 16, 8, 0.05) 35%, transparent 75%);
+      animation: shadePulse 0.64s ease forwards;
+    }
+
+    @keyframes shadePulse {
+      0% { opacity: 0; }
+      45% { opacity: 0.9; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes pageFlipNext {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(-180deg); }
+    }
+
+    @keyframes pageFlipPrev {
+      0% { transform: rotateY(-180deg); }
+      100% { transform: rotateY(0deg); }
+    }
+
+    /* Controls below book */
+    .controls {
+      margin-top: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      border: 1px solid rgba(168, 155, 134, 0.55);
+      background: rgba(255, 255, 255, 0.82);
+      color: #443E35;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: #6B6254; color: #181512; }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      border-color: var(--btn-bg);
+      color: var(--btn-text);
+      padding: 10px 22px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 22px -10px rgba(14, 22, 40, 0.45);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--btn-hover);
+      border-color: var(--btn-hover);
+      color: var(--btn-text);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: #7A7164;
+      padding: 9px 11px;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(0, 0, 0, 0.045);
+      color: #24201B;
+    }
+
+    .hidden { display: none !important; }
+
+    .source-wrap {
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: #F6F0E2;
+      border: 1px solid #D4C5A9;
+      font-size: 11px;
+      color: #7C694A;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .source-pill.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .footer-tip {
+      font-size: 11px;
+      color: #9A9080;
+      letter-spacing: 0.04em;
+      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+    .footer-link {
+      color: #6B6254;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(154, 144, 128, 0.5);
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+    .footer-link:hover {
+      color: #162038;
+      text-decoration-color: #162038;
+    }
+
+    /* Share preview modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 18, 28, 0.58);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 396px;
+      background: #FCFBF7;
+      border: 1px solid rgba(199, 179, 142, 0.65);
+      border-radius: 18px;
+      box-shadow: 0 28px 60px -16px rgba(10, 14, 24, 0.5);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transform: translateY(10px) scale(0.97);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+    .modal-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #7A7164;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #7A7164;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 7px;
+      border-radius: 8px;
+    }
+    .modal-close:hover { background: rgba(0,0,0,0.06); color: #24201B; }
+    .modal-preview-img {
+      width: 100%;
+      max-width: 296px;
+      border-radius: 10px;
+      box-shadow: 0 18px 36px -12px rgba(14, 22, 40, 0.42);
+      border: 1px solid rgba(199, 179, 142, 0.5);
+      display: block;
+    }
+    .modal-toggle {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: 1px solid rgba(168, 155, 134, 0.55);
+      background: transparent;
+      color: #6B6254;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .modal-toggle.active {
+      background: rgba(22, 32, 56, 0.08);
+      border-color: rgba(22, 32, 56, 0.35);
+      color: #162038;
+    }
+    .modal-actions {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+    }
+    .modal-actions .btn-primary { flex: 1; justify-content: center; }
+
+    /* Mobile responsive single-page mode */
+    @media (max-width: 760px) {
+      :root {
+        --page-w: min(320px, calc(100vw - 40px));
+        --page-h: 440px;
+      }
+      .book-assembly {
+        width: var(--page-w);
+        transform: translateX(0);
+      }
+      .book-assembly.is-open {
+        transform: translateX(0);
+      }
+      .page-left, .ribbon { display: none; }
+      .page-right, .front-cover-leaf, .turning-leaf { left: 0; }
+      .closed-edges { left: calc(var(--page-w) - 2px); }
+      .book-assembly.is-open .front-cover-leaf {
+        transform: rotateY(-115deg);
+        opacity: 0;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease 0.2s;
+      }
+      .answer-text { font-size: 19px; }
+      .cover-title { font-size: 34px; }
+    }
+
+    /* ================= 立式书脊藏书架（其他人的答案之书） ================= */
+    .shelf-section {
+      width: 100%;
+      max-width: 780px;
+      margin: 26px auto 12px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(138, 118, 86, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .shelf-section.hidden { display: none; }
+    .shelf-header {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+    .shelf-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #2B251E;
+      letter-spacing: 0.08em;
+    }
+    .shelf-meta {
+      font-size: 11px;
+      color: #7D7262;
+    }
+    .shelf-spines {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px 10px 2px;
+      position: relative;
+      z-index: 2;
+    }
+    .shelf-bookend {
+      width: 10px;
+      height: 104px;
+      border-radius: 3px 0 0 0;
+      background: linear-gradient(90deg, #5C4630 0%, #7C6042 45%, #4A3724 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .shelf-bookend.right {
+      border-radius: 0 3px 0 0;
+      background: linear-gradient(90deg, #4A3724 0%, #7C6042 55%, #5C4630 100%);
+    }
+    .spine-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .spine-btn:hover { transform: translateY(-16px); }
+    .spine-btn.active { transform: translateY(-11px); }
+    .spine-btn.active:hover { transform: translateY(-18px); }
+    .spine-pages-top {
+      width: 88%;
+      height: 4px;
+      border-radius: 2px 2px 0 0;
+      margin-bottom: -1px;
+      background: linear-gradient(180deg, #ECE3CF 0%, #D4C7AE 100%);
+    }
+    .spine-body {
+      width: 100%;
+      flex: 1;
+      border-radius: 3px 3px 2px 2px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 11px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 2px 8px 16px -6px rgba(14, 22, 40, 0.45);
+      transition: box-shadow 0.22s ease;
+    }
+    .spine-btn.active .spine-body {
+      box-shadow: 0 0 0 1.5px #D4AF6A, 0 14px 24px -6px rgba(14, 22, 40, 0.55);
+    }
+    .spine-bands {
+      width: 74%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .spine-band-thick { height: 1.5px; opacity: 0.72; }
+    .spine-band-thin { height: 1px; opacity: 0.35; }
+    .spine-name {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      line-height: 1;
+      padding: 6px 0;
+    }
+    .spine-count {
+      font-size: 8.5px;
+      opacity: 0.8;
+    }
+    .shelf-plank-wrap {
+      width: 100%;
+      max-width: 540px;
+    }
+    .shelf-plank-top {
+      height: 10px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #C7A479 0%, #A98256 60%, #926D44 100%);
+      box-shadow: inset 0 2px 5px rgba(255, 244, 225, 0.28);
+    }
+    .shelf-plank-front {
+      height: 13px;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(180deg, #7C5A37 0%, #5E4226 70%, #4A331C 100%);
+      box-shadow: 0 14px 26px -6px rgba(28, 20, 12, 0.35);
+    }
+    @media (max-width: 600px) {
+      .shelf-bookend { display: none; }
+      .shelf-spines { gap: 4px; }
+    }
+  </style>
+</head>
+<body class="theme-navy">
+  <div class="app">
+    <header class="topbar mono">
+      <span>THE BOOK OF ANSWERS</span>
+      <button id="soundToggle" class="sound-btn mono" type="button">音效：开</button>
+    </header>
+
+    <main class="stage-wrap">
+      <p id="hintText" class="hint">闭上眼睛默念你的问题，按住封面或下方按钮，在直觉停下时松手</p>
+
+      <div class="book-viewport">
+        <div id="bookAssembly" class="book-assembly">
+          <div class="hardcover-board linen-cover" aria-hidden="true"></div>
+          <div class="ribbon" aria-hidden="true"></div>
+          <div class="closed-edges" aria-hidden="true"></div>
+
+          <!-- Left ivory page -->
+          <div class="page-slot page-left">
+            <div class="page-inner-frame"></div>
+            <div class="page-content">
+              <span class="page-kicker mono">THE BOOK OF ANSWERS</span>
+              <div class="left-center">
+                <svg width="64" height="20" viewBox="0 0 64 20" fill="none" aria-hidden="true" style="color:#9E8454;">
+                  <line x1="0" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                  <path d="M32 3L36 10L32 17L28 10L32 3Z" stroke="currentColor" stroke-width="0.95" fill="currentColor" fill-opacity="0.16"/>
+                  <circle cx="24" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                  <circle cx="40" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                  <line x1="42" y1="10" x2="64" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                </svg>
+                <span id="leftPageLabel" class="left-page-label serif">第 1 页</span>
+              </div>
+              <span id="leftPageFolio" class="page-folio mono">— 001 —</span>
+            </div>
+          </div>
+
+          <!-- Right ivory answer page -->
+          <div id="rightPageSlot" class="page-slot page-right" title="点击翻到下一页">
+            <div class="page-inner-frame"></div>
+            <div class="page-content">
+              <svg width="64" height="20" viewBox="0 0 64 20" fill="none" aria-hidden="true" style="color:#A88C57;opacity:0.75;">
+                <line x1="0" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                <path d="M32 3L36 10L32 17L28 10L32 3Z" stroke="currentColor" stroke-width="0.95" fill="currentColor" fill-opacity="0.16"/>
+                <circle cx="24" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                <circle cx="40" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                <line x1="42" y1="10" x2="64" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+              </svg>
+              <p id="answerText" class="answer-text serif"></p>
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="folio-rule"></div>
+                <span id="rightPageFolio" class="page-folio mono">p. 001</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Turning paper leaf overlay (carries real printed text on both front & back faces!) -->
+          <div id="turningLeaf" class="turning-leaf" aria-hidden="true">
+            <div class="cover-face page-right" style="left:0;width:100%;height:100%;">
+              <div class="turn-shade turn-shade-front"></div>
+              <div class="page-inner-frame"></div>
+              <div class="page-content">
+                <svg width="64" height="20" viewBox="0 0 64 20" fill="none" aria-hidden="true" style="color:#A88C57;opacity:0.75;">
+                  <line x1="0" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                  <path d="M32 3L36 10L32 17L28 10L32 3Z" stroke="currentColor" stroke-width="0.95" fill="currentColor" fill-opacity="0.16"/>
+                  <circle cx="24" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                  <circle cx="40" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                  <line x1="42" y1="10" x2="64" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                </svg>
+                <p id="turnFrontText" class="answer-text serif"></p>
+                <div style="display:flex;flex-direction:column;align-items:center;">
+                  <div class="folio-rule"></div>
+                  <span id="turnFrontFolio" class="page-folio mono">p. 001</span>
+                </div>
+              </div>
+            </div>
+            <div class="cover-face cover-back page-left" style="left:0;width:100%;height:100%;">
+              <div class="turn-shade turn-shade-back"></div>
+              <div class="page-inner-frame"></div>
+              <div class="page-content">
+                <span class="page-kicker mono">THE BOOK OF ANSWERS</span>
+                <div class="left-center">
+                  <svg width="64" height="20" viewBox="0 0 64 20" fill="none" aria-hidden="true" style="color:#9E8454;">
+                    <line x1="0" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                    <path d="M32 3L36 10L32 17L28 10L32 3Z" stroke="currentColor" stroke-width="0.95" fill="currentColor" fill-opacity="0.16"/>
+                    <circle cx="24" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                    <circle cx="40" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                    <line x1="42" y1="10" x2="64" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                  </svg>
+                  <span id="turnBackLabel" class="left-page-label serif">第 1 页</span>
+                </div>
+                <span id="turnBackFolio" class="page-folio mono">— 001 —</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hinged Hardcover Front -->
+          <div id="frontCoverLeaf" class="front-cover-leaf" role="button" tabindex="0" aria-label="翻开答案之书">
+            <div class="cover-face cover-front linen-cover">
+              <div class="cover-spine-shadow"></div>
+              <div class="cover-frame"></div>
+              <div class="cover-inner">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                  <svg width="64" height="20" viewBox="0 0 64 20" fill="none" aria-hidden="true" style="color:var(--accent);">
+                    <line x1="0" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                    <path d="M32 3L36 10L32 17L28 10L32 3Z" stroke="currentColor" stroke-width="0.95" fill="currentColor" fill-opacity="0.18"/>
+                    <circle cx="24" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                    <circle cx="40" cy="10" r="1.2" fill="currentColor" fill-opacity="0.65"/>
+                    <line x1="42" y1="10" x2="64" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                  </svg>
+                  <span class="mono" style="font-size:9.5px;letter-spacing:0.28em;color:var(--accent-soft);">THE BOOK OF ANSWERS</span>
+                </div>
+
+                <div>
+                  <div class="cover-rule"></div>
+                  <p id="coverOwner" class="cover-owner serif">阿宁的</p>
+                  <h1 class="cover-title gold-foil serif">答案之书</h1>
+                  <div class="cover-rule"></div>
+                  <p id="coverSub" class="cover-sub serif">默念所惑 · 随缘翻开</p>
+                </div>
+
+                <span id="coverCta" class="cover-cta mono">按住或点击翻开</span>
+              </div>
+            </div>
+
+            <div class="cover-face cover-back page-left">
+              <div class="page-inner-frame"></div>
+              <div class="page-content">
+                <span class="page-kicker mono">THE BOOK OF ANSWERS</span>
+                <div class="left-center">
+                  <svg width="64" height="20" viewBox="0 0 64 20" fill="none" aria-hidden="true" style="color:#9E8454;">
+                    <line x1="0" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                    <path d="M32 3L36 10L32 17L28 10L32 3Z" stroke="currentColor" stroke-width="0.95" fill="currentColor" fill-opacity="0.16"/>
+                    <line x1="42" y1="10" x2="64" y2="10" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+                  </svg>
+                  <span id="backCoverPageLabel" class="left-page-label serif">第 1 页</span>
+                </div>
+                <span id="backCoverFolio" class="page-folio mono">— 001 —</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="btn-row mono">
+          <button id="prevBtn" class="btn hidden" type="button" title="上一页 (←)">←</button>
+          <button id="mainActionBtn" class="btn btn-primary" type="button">✦ 默念并翻开答案</button>
+          <button id="nextBtn" class="btn hidden" type="button" title="下一页 (→)">→</button>
+          <button id="closeBtn" class="btn hidden" type="button">合上</button>
+          <button id="shareBtn" class="btn btn-ghost hidden" type="button" title="把当前这一页保存为高清书页图发给朋友">分享这页</button>
+          <button id="copyBtn" class="btn btn-ghost hidden" type="button">复制</button>
+          <button id="sourceBtn" class="btn btn-ghost hidden" type="button">出处</button>
+        </div>
+
+        <div class="source-wrap">
+          <div id="sourcePill" class="source-pill mono"></div>
+        </div>
+      </div>
+      <section id="shelfSection" class="shelf-section hidden" aria-label="其他人的答案之书">
+        <div class="shelf-header">
+          <span class="shelf-title serif">其他人的答案之书</span>
+          <span id="shelfMeta" class="shelf-meta"></span>
+        </div>
+        <div id="shelfSpines" class="shelf-spines"></div>
+        <div class="shelf-plank-wrap">
+          <div class="shelf-plank-top"></div>
+          <div class="shelf-plank-front"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-tip mono">
+      <span id="footerCount">共收录 66 页真实原话 · 桌面端可按住 Space 寻觅答案</span>
+      <a class="footer-link" href="https://github.com/Acksning/my-book-of-answers" target="_blank" rel="noopener noreferrer">制作属于你自己的答案之书 ↗</a>
+    </footer>
+  </div>
+
+  <!-- 分享书页卡片预览弹窗 -->
+  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="书页分享预览">
+    <div class="modal-card">
+      <div class="modal-header mono">
+        <span id="modalTitle">书页分享预览</span>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <img id="modalPreviewImg" class="modal-preview-img" alt="书页分享卡片预览" />
+      <button id="modalSourceToggle" class="modal-toggle mono" type="button">卡片附带真实出处</button>
+      <div class="modal-actions mono">
+        <button id="modalCopyImgBtn" class="btn btn-primary" type="button" title="复制高清图片后可直接粘贴给朋友">复制图片</button>
+        <button id="modalDownloadBtn" class="btn" type="button">下载图片</button>
+        <button id="modalCopyBtn" class="btn btn-ghost" type="button">文字</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEMES_MAP = {"navy": {"page_bg": "#F4F1EA", "cover_bg": "#151E34", "cover_grad": "radial-gradient(ellipse at 30% 20%, rgba(44, 63, 108, 0.55) 0%, rgba(13, 20, 36, 0.88) 76%)", "cover_border": "#2C3B60", "accent": "#D4AF6A", "accent_soft": "rgba(212, 175, 106, 0.72)", "btn_bg": "#162038", "btn_hover": "#1E2C4D", "btn_text": "#F3DEAA", "ribbon_top": "#7B2028", "ribbon_mid": "#912933", "ribbon_bot": "#5E161D"}, "burgundy": {"page_bg": "#F5F0E8", "cover_bg": "#3A141D", "cover_grad": "radial-gradient(ellipse at 30% 20%, rgba(102, 34, 48, 0.55) 0%, rgba(36, 10, 16, 0.90) 76%)", "cover_border": "#5D2432", "accent": "#DFBC79", "accent_soft": "rgba(223, 188, 121, 0.74)", "btn_bg": "#3A141D", "btn_hover": "#4D1B27", "btn_text": "#F5E2B8", "ribbon_top": "#1A2947", "ribbon_mid": "#22365E", "ribbon_bot": "#121D33"}, "linen": {"page_bg": "#F3EFE7", "cover_bg": "#EAE2D3", "cover_grad": "radial-gradient(ellipse at 30% 20%, rgba(255, 252, 245, 0.6) 0%, rgba(220, 210, 192, 0.85) 78%)", "cover_border": "#C7B89C", "accent": "#7A5D33", "accent_soft": "rgba(122, 93, 51, 0.75)", "btn_bg": "#2B2620", "btn_hover": "#3D362E", "btn_text": "#F6EFE2", "ribbon_top": "#7B2028", "ribbon_mid": "#912933", "ribbon_bot": "#5E161D"}, "obsidian": {"page_bg": "#F4F1EA", "cover_bg": "#18191D", "cover_grad": "radial-gradient(ellipse at 30% 18%, rgba(56, 58, 66, 0.45) 0%, rgba(14, 15, 18, 0.95) 78%)", "cover_border": "#33363E", "accent": "#DFC99E", "accent_soft": "rgba(223, 201, 158, 0.72)", "btn_bg": "#18191D", "btn_hover": "#2A2C33", "btn_text": "#F2E5C9", "ribbon_top": "#8C222C", "ribbon_mid": "#A22B36", "ribbon_bot": "#66171E"}, "slate": {"page_bg": "#F4F1EA", "cover_bg": "#162634", "cover_grad": "radial-gradient(ellipse at 30% 20%, rgba(45, 76, 104, 0.55) 0%, rgba(14, 24, 34, 0.93) 78%)", "cover_border": "#2D475E", "accent": "#D0BA88", "accent_soft": "rgba(208, 186, 136, 0.72)", "btn_bg": "#162634", "btn_hover": "#20364A", "btn_text": "#EFE1BE", "ribbon_top": "#7B2028", "ribbon_mid": "#912933", "ribbon_bot": "#5E161D"}};
+    const BOOKS = [{"owner": "阿宁", "title": "阿宁的答案之书", "theme": "navy", "tagline": "默念所惑 · 随缘翻开", "entries": [{"page": 1, "text": "没有什么事是必须痛苦才能做到的，感到痛苦的原因很可能是不合适，还没到时候。", "source": "2025.04 · 日记"}, {"page": 2, "text": "想做就先去做，不要想太多，有些事不计划周全也可以，在过程中调整。", "source": "2025 · 年度计划复盘"}, {"page": 3, "text": "无论是继续或者放弃，你都有选择。", "source": "2025.02 · 月度复盘"}, {"page": 4, "text": "一个时期只解决一个时期的问题。", "source": "2025.02 · 月度复盘"}, {"page": 5, "text": "聚焦专注在几件事上，不要做多。", "source": "2025 · 年度计划复盘"}, {"page": 6, "text": "慢慢来，慢慢来，心急吃不了热豆腐。", "source": "2025.03 · 日记"}, {"page": 7, "text": "给改变一点时间，相信自己会做到的。", "source": "训练营感悟"}, {"page": 8, "text": "焦虑的心，学会放过自己。", "source": "训练营感悟"}, {"page": 9, "text": "一件小事可以辐射到所有的事情。", "source": "训练营感悟"}, {"page": 10, "text": "没有目标的改动都是无谓的改动。", "source": "2026.07 · 口播复盘"}, {"page": 11, "text": "其实，一个事儿你换 800 种方法说，程度都差不多。", "source": "2026.07 · 口播复盘"}, {"page": 12, "text": "掏空我们精气神的从来不是大事，全是鸡毛蒜皮的生活琐事。", "source": "2026 · 随笔"}, {"page": 13, "text": "一件事只问一次，就在动心纠结的当下。", "source": "2026 · 随笔"}, {"page": 14, "text": "语言跟行动无关。", "source": "训练营感悟"}, {"page": 15, "text": "自己到底在害怕什么？", "source": "自我探索笔记"}, {"page": 16, "text": "现在的问题就是方向太多了。", "source": "2026.07 · 口播复盘"}, {"page": 17, "text": "别人怎么做、怎么认为，反应的都是别人的注解，与你没多大关系。", "source": "2025.05 · 日记"}, {"page": 18, "text": "不能理解一件事，一定是没有看到支撑一件事的多种因素。", "source": "2024 · 年终总结"}, {"page": 19, "text": "每个人的想法都是日积月累中自己达成的一种平衡，都有其合理性。", "source": "2024 · 年终总结"}, {"page": 20, "text": "凡事皆有来源，出处。", "source": "2024 · 年终总结"}, {"page": 21, "text": "感情没有统一模板，适合自己的，才是最好的。", "source": "2026 · 随笔"}, {"page": 22, "text": "人是很复杂的，是一个多面体，每个人都是正常的人。", "source": "2026 · 复盘随记"}, {"page": 23, "text": "依靠别人就要牺牲自己，就会失去选择的机会。", "source": "2025.07 · 日记"}, {"page": 24, "text": "那个审判者，其实是我自己。", "source": "2026 · 口播稿"}, {"page": 25, "text": "做到的才是真正理解和学到的。", "source": "2023 · 五年计划"}, {"page": 26, "text": "人要不断进步，进步之后就会发现还有进步的空间，只是面对的问题不同了。", "source": "2025.03 · 日记"}, {"page": 27, "text": "专业的事还是要找专业的人来做，而不是自己想当然。", "source": "2025.04 · 月度复盘"}, {"page": 28, "text": "相信积累的力量，坚持！", "source": "2026.06 · 口播复盘"}, {"page": 29, "text": "多一点真实，少一点技巧。", "source": "2026.06 · 口播复盘"}, {"page": 30, "text": "适度放大是艺术，无中生有是骗局。", "source": "2026.06 · 口播复盘"}, {"page": 31, "text": "什么是底层的、本质的？什么是表象？", "source": "2026.06 · 微信"}, {"page": 32, "text": "在一点表象上也能看到内在本质。", "source": "2026.08 · 微信"}, {"page": 33, "text": "不要焦虑了吧，理解为这一年就是汲取能量的一年。", "source": "2024 · 年终总结"}, {"page": 34, "text": "虽然贵了很多，但是值得！", "source": "2024 · 年终总结"}, {"page": 35, "text": "不要太早放弃自己。", "source": "2026 · 口播稿"}, {"page": 36, "text": "算不算命实际上不会对结果产生什么影响，经历算命也只是命运的一环罢了。", "source": "2025.01 · 日记"}, {"page": 37, "text": "没关系，准不准的也不会太影响我的生活。", "source": "2026.06 · 微信"}, {"page": 38, "text": "出来看看世界，居然是这么美好的事情吗？", "source": "2026 · 随笔"}, {"page": 39, "text": "幸福是需要努力的。", "source": "2025.08 · 日记"}, {"page": 40, "text": "不管了，知足常乐吧，反正赚了。", "source": "2026 · 随笔"}, {"page": 41, "text": "清醒地活在当下，感受当下，认知自己。", "source": "2023 · 五年计划"}, {"page": 42, "text": "高铁迟到了，改签就好了。", "source": "2026 · 灵感随记"}, {"page": 43, "text": "打碎了什么东西，不用担心被骂了，自己收好就可以了。", "source": "2026 · 灵感随记"}, {"page": 44, "text": "在生活上，我会努力让自己自洽且舒服。", "source": "2026 · 口播稿"}, {"page": 45, "text": "自己过上自己想要的生活，慢慢来。", "source": "自我探索笔记"}, {"page": 46, "text": "边界感不是冷漠，是相信对方是个成年人。", "source": "2026 · 口播稿"}, {"page": 47, "text": "看来生活的答案，本来就在生活本身。", "source": "2026 · 口播稿"}, {"page": 48, "text": "善良，不是为了宽恕别人，而是为了自救。", "source": "2026 · 口播稿"}, {"page": 49, "text": "原来我不是害怕别人的眼光，我是害怕“我看别人的眼光”，最终落在自己的身上。", "source": "2026 · 口播稿"}, {"page": 50, "text": "人生不一定往高处走，但可以四处走。", "source": "2026 · 口播稿"}, {"page": 51, "text": "换一汪清澈的精神水源，你本有的天赋自然才会显现。", "source": "2026 · 口播稿"}, {"page": 52, "text": "一定要警惕那些自己没有真正去经历和做过的共识。", "source": "2025.06 · 近期复盘"}, {"page": 53, "text": "有的时候自己不试一下，可能都不相信真的能实现。", "source": "2026.12 · 微信"}, {"page": 54, "text": "毕竟谁痛苦谁改变。", "source": "2026.07 · 微信"}, {"page": 55, "text": "既然难受，为什么不改变？", "source": "2026.06 · 微信"}, {"page": 56, "text": "只要你还有构建和感知幸福的能力，就算这段走不下去，下一段依然会很好。", "source": "2026.09 · 微信"}, {"page": 57, "text": "只要你能想到都能做到，但有的你可能想不到，或者你也不知道自己不知道。", "source": "2026.12 · 微信"}, {"page": 58, "text": "这就是你什么样，世界就回馈你什么。", "source": "2026.11 · 微信"}, {"page": 59, "text": "可是我们都在自己的自有世界活着呀。", "source": "2026.12 · 微信"}, {"page": 60, "text": "你解决不了别人，想让自己更好，就得从自己出发去做决定和改变。", "source": "2026.06 · 微信"}, {"page": 61, "text": "那是别人自己要承担的压力，别把别人的压力背到自己身上。", "source": "2026.12 · 微信"}, {"page": 62, "text": "这都是长大之后要面对的人生课题。", "source": "2026.10 · 微信"}, {"page": 63, "text": "各自开启自己全新的人生吧。", "source": "2026.10 · 微信"}, {"page": 64, "text": "去看看真实的世界到底是什么样的，别沉溺在幻想里。", "source": "2026.12 · 微信"}, {"page": 65, "text": "你现在提出来，看对方怎么反应，这是一个可观测的点。", "source": "2026.07 · 微信"}, {"page": 66, "text": "也不要给自己太大压力了。", "source": "2026.11 · 微信"}]}, {"owner": "张一鸣", "title": "张一鸣的答案之书", "theme": "navy", "tagline": "逃逸平庸的重力", "entries": [{"page": 1, "text": "平庸有重力，需要逃逸速度。", "source": "2010 · 微博签名"}, {"page": 2, "text": "平常心有个直白定义：吃饭的时候好好吃饭，睡觉的时候好好睡觉。", "source": "2021 · 字节九周年演讲"}, {"page": 3, "text": "All-in 有时候是一种思维懒惰，就是“我不想再思考了，赌一把吧”。", "source": "2021 · 字节九周年演讲"}, {"page": 4, "text": "很多复杂问题，其实是更高维度简单问题的投影。", "source": "微博"}, {"page": 5, "text": "做正确的事才是务实，短期投机不是务实。", "source": "2019 · 字节七周年演讲"}, {"page": 6, "text": "外部波澜起伏，内心平静如常。", "source": "2021 · 字节九周年演讲"}, {"page": 7, "text": "如果一件事你觉得很好，不妨再往后延迟一下，这会让你提高标准，同时留出缓冲。", "source": "公开访谈"}, {"page": 8, "text": "如果你停下来去做别人已经做好的事情，你们都会被时代拉下，因为世界不是只有你和你的对手。", "source": "2016 · 《财经》专访"}, {"page": 9, "text": "认识它，纠正它，从中学习，然后原谅它，其他事情都不重要。", "source": "2021 · 字节九周年演讲"}, {"page": 10, "text": "向前跑，不用回头，也不用绊人一脚。", "source": "公开访谈"}, {"page": 11, "text": "选择比努力更重要，观念比选择更重要。", "source": "微博"}, {"page": 12, "text": "多数情况下，你不克制带来的伤害更大。", "source": "2016 · 虎嗅专访"}, {"page": 13, "text": "不要过度关注过去的成功和失败，也不必对未来怀有太多恐惧，专注于当下。", "source": "2021 · 字节九周年演讲"}, {"page": 14, "text": "不会，但可以学啊。", "source": "2019 · 字节七周年演讲"}, {"page": 15, "text": "同理心是地基，想象力是天空，中间才是逻辑和工具。", "source": "2019 · 字节七周年演讲"}, {"page": 16, "text": "别装，做个坦诚真实的人，沟通成本会小很多。", "source": "微博"}, {"page": 17, "text": "对于外界的意见，要能接受一段时间的误解。", "source": "2020 · 内部信"}, {"page": 18, "text": "在活跃竞争的领域里，不激进就是后退。", "source": "2015 · 全球化内部讲话"}, {"page": 19, "text": "有同理心是务实，有想象力是浪漫。", "source": "2019 · 字节七周年演讲"}, {"page": 20, "text": "管理精力比管理时间更重要。", "source": "公开访谈"}, {"page": 21, "text": "不要在意短期的损誉，耐心做好正确的事。", "source": "2020 · 内部信"}, {"page": 22, "text": "延迟满足感的本质是克服人性弱点，而克服弱点，是为了更多的自由。", "source": "公开访谈"}, {"page": 23, "text": "不要在半途逗留徘徊，不走巧径误入歧途。", "source": "2019 · 字节七周年演讲"}, {"page": 24, "text": "涵蓄情绪，让自己静止，情绪跳动会让思维失去精确控制。", "source": "微博"}, {"page": 25, "text": "不去担心能否完成，反而能跑得更好。", "source": "2021 · 字节九周年演讲"}, {"page": 26, "text": "以大多数人延迟满足感程度之低，根本轮不到拼天赋。", "source": "2012 · 微博"}, {"page": 27, "text": "更大的效率来自在重要事情上做得好，而不是处处做得好。", "source": "公开访谈"}, {"page": 28, "text": "太迟了就立即休息，不再懊恼已经浪费的时间。", "source": "2021 · 字节九周年演讲"}, {"page": 29, "text": "很多很伟大的人，年轻时的生活也是差不多的，由点滴的事情构成，大家都是平凡人。", "source": "2018 · 清华经管对话"}, {"page": 30, "text": "所有成果都发生在系统之外，不要只盯着眼前的小格子。", "source": "2018 · 码荟年会演讲"}, {"page": 31, "text": "做正确的事，而非容易的事。", "source": "2019 · 字节七周年演讲"}, {"page": 32, "text": "最好的状态是在轻度喜悦和轻度沮丧之间，不太激动，也不太郁闷，睡眠充足。", "source": "公开访谈"}, {"page": 33, "text": "不要用短期变现让事情变形，保持可能性足够大，比急着兑现更重要。", "source": "公开访谈"}, {"page": 34, "text": "方法论其实没有那么有用，过度依赖方法论，会阻断对真实情况的感知。", "source": "2021 · 字节九周年演讲"}, {"page": 35, "text": "延迟满足感和坚决告别惰性，是优秀最重要的两块基石。", "source": "2010 · 微博"}, {"page": 36, "text": "把中间的情绪损耗去掉，你能走得比想象中远得多。", "source": "2021 · 字节九周年演讲"}, {"page": 37, "text": "技能练得太精准、遇到新问题却失灵，这叫“过拟合”——别让自己过拟合。", "source": "2025 · 知春创新中心演讲"}, {"page": 38, "text": "随便说 All-in 的人，往往有很大问题。", "source": "2021 · 字节九周年演讲"}, {"page": 39, "text": "以十年为期，去创造更多可能。", "source": "2021 · 卸任全员信"}, {"page": 40, "text": "诚实承认自己不擅长什么，没什么不好。", "source": "2021 · 卸任全员信"}, {"page": 41, "text": "人们看大的东西特别容易无感，对大的转折往往也是事后才感觉到。", "source": "2018 · 清华经管对话"}, {"page": 42, "text": "缺乏有效反馈机制时，人最容易自嗨。", "source": "2018 · 码荟年会演讲"}, {"page": 43, "text": "物理条件不限制宏大愿景。", "source": "2019 · 字节七周年演讲"}, {"page": 44, "text": "把 Ego 缩小到原子那么小，很多内耗就自然消失了。", "source": "2018 · 码荟年会演讲"}, {"page": 45, "text": "很多重要的决策，根本不需要那么复杂的描述。", "source": "2021 · 字节九周年演讲"}, {"page": 46, "text": "暴露问题，忠于事实，不要怕丢面子。", "source": "2018 · 码荟年会演讲"}, {"page": 47, "text": "持续在一个领域深入，会取得对应的成绩。", "source": "2018 · 清华经管对话"}, {"page": 48, "text": "不必在别人设定的棋盘上下棋。", "source": "2016 · 《财经》专访"}, {"page": 49, "text": "饥渴有三个层次：贪婪、成就动机、好奇心。分别关注瞬间的结果、持续的过程和远大的未知。", "source": "微博"}, {"page": 50, "text": "在可接受的范围里，找到近似最优解就可以了。", "source": "界面新闻专访"}, {"page": 51, "text": "我向往的是一直有机会创造、实现想法，学习、修炼，创造到老。", "source": "微博"}, {"page": 52, "text": "不知道自己什么时候是对的，所以保持开放和谦逊。", "source": "2016 · 虎嗅专访"}]}, {"owner": "纳瓦尔", "title": "纳瓦尔的答案之书", "theme": "linen", "tagline": "平静是静止的幸福", "entries": [{"page": 1, "text": "如果你决定不了，答案就是不。", "source": "2018 · Twitter"}, {"page": 2, "text": "欲望是你和自己签的一份合同：在得到想要的东西之前，你同意保持不快乐。", "source": "2019 · Joe Rogan #1309"}, {"page": 3, "text": "通过做真实的自己来逃离竞争。当你在和别人竞争时，是因为你在模仿他们。", "source": "2018 · How to Get Rich"}, {"page": 4, "text": "别把自己太当回事，你不过是一只有计划的猴子。", "source": "Twitter"}, {"page": 5, "text": "和长期的人玩长期的游戏。人生中所有的回报，无论是财富、关系还是知识，都来自复利。", "source": "2018 · How to Get Rich"}, {"page": 6, "text": "平静是静止的幸福，幸福是运动中的平静。", "source": "2019 · Joe Rogan #1309"}, {"page": 7, "text": "学会销售，学会构建。如果你两者兼备，你将势不可挡。", "source": "2018 · How to Get Rich"}, {"page": 8, "text": "人生是单人游戏。你独自出生，独自死去，你所有的感受和解读都是独自完成的。", "source": "2019 · Joe Rogan #1309"}, {"page": 9, "text": "特定知识，是那些对你来说像玩耍、但在别人看来像工作的事。", "source": "2018 · How to Get Rich"}, {"page": 10, "text": "幸福是一种什么都不缺的状态。", "source": "The Almanack of Naval"}, {"page": 11, "text": "出租时间不会让你变富，你必须拥有能替你睡觉时也运转的资产。", "source": "2018 · How to Get Rich"}, {"page": 12, "text": "用你的头脑赚钱，而不是用你的时间。", "source": "2008 · Life Formulas"}, {"page": 13, "text": "健康的身体、平静的心、充满爱的家，这些东西买不到，必须靠自己挣得。", "source": "Twitter"}, {"page": 14, "text": "导师不会让你变富，大师不会让你变平静，最终你必须自己负责。拯救你自己。", "source": "Twitter"}, {"page": 15, "text": "代码和媒体是无需许可的杠杆，你不需要任何人的批准就能开始。", "source": "2018 · How to Get Rich"}, {"page": 16, "text": "忙碌的心智会加速时间的主观流逝，通过培养内心平静来买回更多时间。", "source": "Twitter"}, {"page": 17, "text": "如果你这么聪明，为什么你还不快乐？", "source": "The Almanack of Naval"}, {"page": 18, "text": "人生三大追求是财富、健康和幸福。我们按这个顺序追求它们，但它们的重要性恰恰相反。", "source": "2008 · Life Formulas"}, {"page": 19, "text": "读你喜欢的，直到你喜欢上阅读。", "source": "nav.al"}, {"page": 20, "text": "用复杂的方式解释简单的事是骗子的标志，用简单的方式解释复杂的事是天才的标志。", "source": "Twitter"}, {"page": 21, "text": "追求财富，而不是金钱或地位。地位是零和游戏，财富是正和游戏。", "source": "2018 · How to Get Rich"}, {"page": 22, "text": "知识工作者就像运动员：全力冲刺，然后彻底休息和复盘，而不是假装工作八小时。", "source": "2019 · Joe Rogan #1309"}, {"page": 23, "text": "我们寻求的平静不是心灵的平静，而是从念头的喧嚣中解脱。", "source": "Twitter"}, {"page": 24, "text": "如果社会能培训你做这件事，它就能培训别人来取代你。", "source": "2018 · How to Get Rich"}, {"page": 25, "text": "反主流不是处处唱反调，而是从根基出发独立推理，并且顶住从众压力。", "source": "Twitter"}, {"page": 26, "text": "犬儒很容易，模仿很容易，乐观的反主流者才是最稀有的物种。", "source": "Twitter"}, {"page": 27, "text": "没有人在“做你自己”这件事上能竞争得过你。", "source": "2018 · How to Get Rich"}, {"page": 28, "text": "智慧就是看懂你当下行动的长期后果。", "source": "The Almanack of Naval"}, {"page": 29, "text": "人生重大问题的答案都是私人的，对我管用的答案，对你来说可能毫无意义。", "source": "2017 · Knowledge Project #18"}, {"page": 30, "text": "永远不要待在一个需要看人脸色说话的环境里。", "source": "2017 · Knowledge Project #18"}, {"page": 31, "text": "做出别人真正想要的好东西，对的人自然会来找你。", "source": "Twitter"}, {"page": 32, "text": "如果某件事对你来说一直像苦差事，你可能走错了方向。", "source": "2018 · How to Get Rich"}, {"page": 33, "text": "重要的不是你有多努力，而是知道做什么、跟谁做、什么时候做。", "source": "The Almanack of Naval"}, {"page": 34, "text": "财富和幸福，都是可以通过练习学会的技能。", "source": "2020 · The Almanack of Naval"}, {"page": 35, "text": "把大脑当肌肉一样用：平时保持平静和休息，真正的问题出现时再全力投入。", "source": "2019 · Joe Rogan #1309"}, {"page": 36, "text": "不要为了维护过去说过的话而拒绝更新自己。", "source": "2025 · Modern Wisdom #922"}, {"page": 37, "text": "学什么和怎么学，比在哪学、学多久重要得多。稀缺的从来不是资源，而是学习的渴望。", "source": "Twitter"}, {"page": 38, "text": "真理是那些具有预测力的东西。", "source": "2008 · Life Formulas"}, {"page": 39, "text": "如果你暗中鄙视财富，它就会远远躲开你。", "source": "2018 · How to Get Rich"}, {"page": 40, "text": "运气有四个层次：盲运、折腾出来的运气、眼光捕捉到的运气，以及由性格吸引来的确定性。", "source": "2019 · Naval Podcast"}, {"page": 41, "text": "阅读是终极的元技能，可以换取其他任何能力。", "source": "nav.al"}, {"page": 42, "text": "现代人的大脑被过度刺激，身体却缺乏运动。散步、独处和少看噪音，能找回古老的平衡。", "source": "Twitter"}, {"page": 43, "text": "你身边最亲近的五个人，决定了你未来的样子。", "source": "Tim Ferriss Show #136"}, {"page": 44, "text": "设定一个属于你自己的理想时薪，低于这个价值的琐事，能省就省，能外包就外包。", "source": "2019 · Naval Podcast"}, {"page": 45, "text": "你的圈子和身份越排斥的那个念头，往往越接近你内心真正的答案。", "source": "Twitter"}, {"page": 46, "text": "给情绪做一次收件箱清零，把积压在心里没处理完的事静静看一遍。", "source": "2019 · Joe Rogan #1309"}, {"page": 47, "text": "不是关于钱或运气，而是关于成为那种能吸引好运的人。", "source": "2018 · How to Get Rich"}, {"page": 48, "text": "成年后我们要学的很多功课，其实是忘掉小时候被强加的条条框框。", "source": "2025 · Tim Ferriss #788"}]}, {"owner": "乔布斯", "title": "乔布斯的答案之书", "theme": "obsidian", "tagline": "对一千件事说不", "entries": [{"page": 1, "text": "聚焦不是对要做的事说“是”，而是对另外一百个好主意说“不”。", "source": "1997 · WWDC 演讲"}, {"page": 2, "text": "你无法在向前看时把点连成线，只能回头看时连起来。你必须相信，这些点总会在未来相连。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 3, "text": "你的时间有限，不要浪费在过别人的人生里。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 4, "text": "决定“不做什么”，和决定“做什么”一样重要。", "source": "传记访谈"}, {"page": 5, "text": "Stay Hungry, Stay Foolish. 保持饥渴，保持愚蠢。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 6, "text": "记住你即将死去，是避免陷入“担心失去什么”陷阱的最好办法。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 7, "text": "如果今天是我生命的最后一天，我还会想做今天要做的事吗？", "source": "2005 · 斯坦福毕业演讲"}, {"page": 8, "text": "不要被教条困住——那意味着活在别人思考的结果里。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 9, "text": "如果你还没找到真正热爱的事，继续找，别将就。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 10, "text": "我对我们决定“没做”的事，和我们已经做成的事一样骄傲。", "source": "1997 · WWDC 演讲"}, {"page": 11, "text": "设计不只是看起来像什么、摸起来像什么，设计是它如何运作。", "source": "2003 · 纽约时报专访"}, {"page": 12, "text": "把每一天都当成最后一天来过，总有一天你会是对的。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 13, "text": "柜子的背面虽然没人看得见，但你知道它在那里，所以一样要用最好的木头。", "source": "传记访谈"}, {"page": 14, "text": "旅程本身就是奖赏。", "source": "公开访谈"}, {"page": 15, "text": "如果你想以创造性的方式活着，就别总回头看，要敢于把过去的自己和做过的事彻底扔掉。", "source": "传记访谈"}, {"page": 16, "text": "永远不要为了发财而开始一件事，你的目标应该是做出你真心相信的好东西。", "source": "传记访谈"}, {"page": 17, "text": "真正简单的东西，不是表面整洁，而是穿透所有复杂之后的极简。", "source": "设计哲学访谈"}, {"page": 18, "text": "创新，就是对一千件事说“不”。", "source": "公开演讲"}, {"page": 19, "text": "别问别人会怎么做，直接做正确的事。", "source": "2011 · 交班嘱托"}, {"page": 20, "text": "你必须信任某种东西——你的直觉、命运、生活、因果，随便什么都好。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 21, "text": "不要让别人的噪音，淹没你内心自己的声音。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 22, "text": "要有勇气跟随你的心和直觉，它们不知怎的，早就知道你真正想成为什么样的人。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 23, "text": "只靠技术是不够的，技术与人文的交汇，才让人心动。", "source": "2011 · iPad 2 发布会"}, {"page": 24, "text": "人们在看到你拿出来的东西之前，往往并不知道自己想要什么。", "source": "传记访谈"}, {"page": 25, "text": "如果你真的对一件事认真，就别只做一半，对端到端的完整体验负起全责。", "source": "公开访谈"}, {"page": 26, "text": "你已经赤身裸体，没有任何理由不追随自己的内心。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 27, "text": "雇佣聪明人不是为了告诉他们怎么做，而是让他们告诉我们该怎么做。", "source": "公开访谈"}, {"page": 28, "text": "说“不”一定会惹怒一些人，但这正是聚焦的代价。", "source": "1997 · WWDC 演讲"}, {"page": 29, "text": "一支顶尖的小团队，能甩开一支庞大的平庸团队好几圈。", "source": "公开访谈"}, {"page": 30, "text": "这个世界很吵很复杂，你没机会让别人记住太多，所以必须无比清楚你想让人记住什么。", "source": "1997 · 内部演讲"}, {"page": 31, "text": "保持初心，别被先入为主的分析困住。", "source": "禅修笔记"}, {"page": 32, "text": "如果一件事不够好，直接说出来才是真正的尊重。", "source": "传记访谈"}, {"page": 33, "text": "死亡很可能是生命最棒的发明，它是生命更新的推动者。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 34, "text": "去掉一切非绝对必要的东西。", "source": "设计原则"}, {"page": 35, "text": "好工具不是替你思考，而是成为你心智的自行车，把你的能力放大十倍。", "source": "1990 · 纪录片访谈"}, {"page": 36, "text": "被赶出舒适圈的那一刻，往往是你重新轻装上阵、最具创造力的起点。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 37, "text": "做出真正伟大的作品，唯一的办法就是热爱你正在做的事。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 38, "text": "别只做增量修补，去想怎么做一个跨越式的东西。", "source": "产品会议"}, {"page": 39, "text": "为了晚上能睡得安稳，审美和品质必须从头贯穿到尾。", "source": "传记访谈"}, {"page": 40, "text": "一封信只做一个决定，把条件说清楚，不要加多余的寒暄。", "source": "内部邮件风格"}, {"page": 41, "text": "那些疯狂到以为自己能改变世界的人，往往真的改变了世界。", "source": "1997 · Think Different"}, {"page": 42, "text": "与其做别人眼里“还行”的东西，不如赌一把做一件令人惊叹的作品。", "source": "公开访谈"}, {"page": 43, "text": "当你遇到真正对的东西，你的心会告诉你，就像遇到真爱一样。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 44, "text": "有时候生活会拿砖头砸你的头，别失去信念。", "source": "2005 · 斯坦福毕业演讲"}, {"page": 45, "text": "把复杂的技术，翻译成一句人人一秒就懂的话。", "source": "2001 · iPod 发布会"}, {"page": 46, "text": "不要怕展示半成品之外的真实证据，让人亲眼看见，胜过一千句解释。", "source": "Keynote 原则"}, {"page": 47, "text": "你不能靠讨好所有人做出好作品，先取悦那个最挑剔的自己。", "source": "传记访谈"}, {"page": 48, "text": "Oh wow. 保持对世界的好奇与惊叹。", "source": "传记记录"}]}, {"owner": "查理·芒格", "title": "查理·芒格的答案之书", "theme": "burgundy", "tagline": "反过来想，总是反过来想", "entries": [{"page": 1, "text": "反过来想，总是反过来想。很多难题只有倒着想才解得开。", "source": "1994 · 南加大演讲"}, {"page": 2, "text": "如果我知道自己会死在哪里，我就永远不去那个地方。", "source": "1986 · 毕业致辞"}, {"page": 3, "text": "长期来看，持续做到“不愚蠢”，比拼命追求“非常聪明”带来的优势大得多。", "source": "2007 · 南加大法学院演讲"}, {"page": 4, "text": "手里只有一把锤子的人，看什么都像钉子。别只用一种视角看眼前的问题。", "source": "1994 · 论普世智慧"}, {"page": 5, "text": "当你需要思考激励的力量时，千万别去想别的东西。", "source": "1995 · 人类误判心理学"}, {"page": 6, "text": "如果我对一件事的反方观点，不能比对方本人驳得更透彻，我就不允许自己对这件事下结论。", "source": "2007 · 南加大法学院演讲"}, {"page": 7, "text": "要得到你想要的东西，最可靠的办法是让自己配得上它。", "source": "2007 · 南加大法学院演讲"}, {"page": 8, "text": "把问题放进三个篮子里：行、不行，以及“太难搞不懂”。勇敢把它放进第三个篮子。", "source": "伯克希尔年会"}, {"page": 9, "text": "我这辈子没见过哪个聪明人不一直读书——一个都没有，零。", "source": "2007 · 南加大法学院演讲"}, {"page": 10, "text": "我一直把自己的错摁在自己鼻子底下，这样下次就不太容易犯同一类错。", "source": "2021 · Think with Pinker"}, {"page": 11, "text": "别只从自己的惨痛经历里学，多从别人的教训里学。", "source": "1986 · 毕业致辞"}, {"page": 12, "text": "嫉妒是唯一一种毫无乐趣可言的愚蠢情绪。", "source": "1986 · 毕业致辞"}, {"page": 13, "text": "我们比大多数人少疯一点，这就帮了大忙。", "source": "2023 · CNBC 最后一次访谈"}, {"page": 14, "text": "早年的愚蠢帮了我们——吃过一次惨亏，后来就特别会躲坑。", "source": "2017 · 伯克希尔年会"}, {"page": 15, "text": "到了某个地步，别指望别人来救场，咬咬牙，自己扛。", "source": "2010 · 密歇根大学座谈"}, {"page": 16, "text": "知道自己不知道什么，比知道什么更重要。", "source": "Wesco 股东信"}, {"page": 17, "text": "如果一件事本来就不值得做，那它也不值得做好。", "source": "《穷查理宝典》"}, {"page": 18, "text": "别靠祈祷临场灵光一现，把你最容易犯的蠢事写成检查清单，逐条避开。", "source": "伯克希尔年会"}, {"page": 19, "text": "单靠记住一堆孤立的事实，你什么也算不上真正懂；脑子里要有互相连接的思维网格。", "source": "1994 · 南加大演讲"}, {"page": 20, "text": "别被情绪和表面的光环迷住，停下来看看这东西本质上到底是什么。", "source": "2023 · Daily Journal 年会"}, {"page": 21, "text": "嫉妒、怨恨、不可靠、一遇挫折就趴下——避开这几条，日子就很难过得太差。", "source": "1986 · 毕业致辞"}, {"page": 22, "text": "不要因为一点点怕麻烦，就错过了真正重要的大机会。", "source": "2001 · 伯克希尔年会"}, {"page": 23, "text": "当三四种心理偏向同时朝一个方向推你时，人的脑子会瞬间变成一团浆糊——此刻先停手。", "source": "2005 · 人类误判心理学"}, {"page": 24, "text": "真正的好机会很少，大多数时候，坐得住比瞎折腾重要得多。", "source": "伯克希尔年会"}, {"page": 25, "text": "学学达尔文的习惯：专门去寻找能推翻自己观点的反面证据。", "source": "2007 · 南加大法学院演讲"}, {"page": 26, "text": "恶劣的行为会传染，对明显越界的事姑息纵容，很快整个环境都会烂掉。", "source": "1995 · 人类误判心理学"}, {"page": 27, "text": "哪怕在情感上很难接受，把后果从头到尾想透之后，也要敢于推翻自己原本的直觉。", "source": "2000 · Damn Right! 访谈"}, {"page": 28, "text": "如果一个系统一直运转不顺，别光讲道理，去看看大家到底是怎么拿回报的。", "source": "1995 · 人类误判心理学"}, {"page": 29, "text": "遭遇一两次挫败就趴下不起，是保证人生痛苦的捷径。", "source": "1986 · 毕业致辞"}, {"page": 30, "text": "别让不确定性逼着你仓促下结论，能忍住悬而未决的人，判断力才准。", "source": "2005 · 人类误判心理学"}, {"page": 31, "text": "人最难改变的，是自己已经大声宣称过的观点。别被过去的自己绑架。", "source": "2005 · 人类误判心理学"}, {"page": 32, "text": "越是大家都蜂拥而上、互相证明“没错”的时候，越要多留个心眼。", "source": "2005 · 人类误判心理学"}, {"page": 33, "text": "失去的痛苦总是比得到的快乐更强烈，别因为不甘心沉没成本而继续加注。", "source": "2005 · 人类误判心理学"}, {"page": 34, "text": "别因为真相令人痛苦，就假装它不存在。", "source": "2005 · 人类误判心理学"}, {"page": 35, "text": "极度承压的时候，人的判断力会断崖式下跌——压力最大时，别做不可逆的决定。", "source": "2005 · 人类误判心理学"}, {"page": 36, "text": "你手里有些东西真正值钱，千万别为了眼前的蝇头小利亲手毁掉它。", "source": "2023 · Acquired 播客"}, {"page": 37, "text": "我们得到的赞誉，常常超过我们当时的聪明——对好运保持谦卑。", "source": "2017 · 伯克希尔年会"}, {"page": 38, "text": "每天睡觉前，争取比早上醒来时聪明那么一点点。", "source": "2007 · 南加大法学院演讲"}, {"page": 39, "text": "不要和你不信任、也不欣赏的人打交道，哪怕条件看起来很诱人。", "source": "2007 · 南加大法学院演讲"}, {"page": 40, "text": "有些事看似是别人占了便宜，拉长十年看，真正的好口碑才是最稳的复利。", "source": "2007 · 南加大法学院演讲"}, {"page": 41, "text": "把复杂的事尽可能简化，但不要简过头。", "source": "《穷查理宝典》"}, {"page": 42, "text": "如果一个主意经不起推敲，尽早亲手毁掉它，比抱着它自我安慰划算得多。", "source": "2023 · Daily Journal 年会"}, {"page": 43, "text": "别光看最近发生、最容易想起来的那件事，它往往会扭曲你的判断。", "source": "2005 · 人类误判心理学"}, {"page": 44, "text": "不用就忘——真正重要的能力，必须经常拿出来实战。", "source": "2005 · 人类误判心理学"}, {"page": 45, "text": "权威也会犯蠢，盲从权威是人类最古老的误判之一。", "source": "2005 · 人类误判心理学"}, {"page": 46, "text": "少说废话，别用漂亮的词藻掩盖你其实没想清楚。", "source": "2005 · 人类误判心理学"}, {"page": 47, "text": "我没有什么要补充的了。这件事，你心里已经有答案了。", "source": "伯克希尔年会"}, {"page": 48, "text": "活得久一点，少犯几个致命的大错，时间会站在你这边。", "source": "2023 · CNBC 最后一次访谈"}]}, {"owner": "马斯克", "title": "马斯克的答案之书", "theme": "slate", "tagline": "物理定律是唯一规则", "entries": [{"page": 1, "text": "唯一必须遵守的规则是物理学定律，其他一切都只是建议。", "source": "2023 · Isaacson 传记"}, {"page": 2, "text": "聪明人最常犯的错，是去优化一个本就不该存在的东西。", "source": "五步算法 · 工厂会议"}, {"page": 3, "text": "失败在这里是一个选项。如果事情从来没失败过，说明你的创新还不够。", "source": "公开访谈"}, {"page": 4, "text": "先删掉一切能删的。如果后来你没有被迫加回至少 10%，说明你删得还不够多。", "source": "五步算法 · 传记记录"}, {"page": 5, "text": "别按“别人一直这么做”来推理，回到最基本的事实，从头推演一遍。", "source": "2012 · 第一性原理访谈"}, {"page": 6, "text": "很多时候，提出正确的问题，比找到答案难得多。", "source": "公开访谈"}, {"page": 7, "text": "质疑每一条要求——哪怕是聪明人提的，甚至是你自己提的。", "source": "五步算法 · 工厂会议"}, {"page": 8, "text": "坚持非常重要，除非被迫放弃，否则不要放弃。", "source": "公开访谈"}, {"page": 9, "text": "别急着加速，先确认你加速的不是一个早就该删掉的流程。", "source": "五步算法 · 传记记录"}, {"page": 10, "text": "自动化一个本不该存在的东西，是世界上最大的浪费。", "source": "五步算法 · 传记记录"}, {"page": 11, "text": "先算出理论上的极限值，再反过来问：中间那 90% 的冗余到底来自哪里？", "source": "TED 访谈"}, {"page": 12, "text": "如果一件东西的成品代价是基础原料的十倍，说明设计太蠢了，推倒重来。", "source": "白痴指数 · 传记记录"}, {"page": 13, "text": "最危险的假设，往往来自房间里最聪明的那个人，因为没人敢质疑他。", "source": "五步算法 · 工厂会议"}, {"page": 14, "text": "如果我当年只靠类比推理，现在还在琢磨怎么造一辆更好的马车。", "source": "2012 · 访谈"}, {"page": 15, "text": "如果被别人设定的措辞和框架卡住了，先别急着回答，重新定义问题本身。", "source": "公开对话"}, {"page": 16, "text": "我说过的一些话一定会是错的，错了就立刻改。", "source": "2025 · CNN 采访"}, {"page": 17, "text": "过度自动化是个错误——人类其实被严重低估了。", "source": "2018 · Twitter"}, {"page": 18, "text": "别在二维平面里硬挤，解决拥堵的办法是升维或者降维。", "source": "Joe Rogan #1470"}, {"page": 19, "text": "不要怕犯错，怕的是发现错了却不立刻修正。", "source": "2025 · 公开会议"}, {"page": 20, "text": "把一件事做到真正落地、大规模运转，比画出一张漂亮图纸难十倍。", "source": "公开访谈"}, {"page": 21, "text": "如果真想弄懂一个完全陌生的领域，别只问专家，直接找最硬核的教科书从头啃。", "source": "Ashlee Vance 传记"}, {"page": 22, "text": "每条规则背后都必须对应一个具体的人，而不是模糊的“大家说”或“规定如此”。", "source": "五步算法 · 工厂会议"}, {"page": 23, "text": "别把注意力切碎，一次把全部火力压在最核心的那个瓶颈上，打穿再换下一个。", "source": "2023 · Isaacson 传记"}, {"page": 24, "text": "先减法，再优化，再提速，最后才谈自动化——顺序千万别反了。", "source": "五步算法"}, {"page": 25, "text": "如果一件事重要到值得做，哪怕胜算很小，也照样去做。", "source": "60 Minutes 访谈"}, {"page": 26, "text": "不要被“不可能”吓住，去拆解到底哪一步违反了物理定律。", "source": "第一性原理访谈"}, {"page": 27, "text": "新数据证明原来的判断不对时，立刻调整立场，别和旧结论谈恋爱。", "source": "2025 · CBS 采访"}, {"page": 28, "text": "真正的护城河不是把旧东西锁起来，而是你迭代和创新的速度。", "source": "2014 · 开放专利声明"}, {"page": 29, "text": "先问这件事“该不该存在”，再问“怎么把它做得更好”。", "source": "五步算法"}, {"page": 30, "text": "别陷入非此即彼的假对立，很多时候它们就像硬件和软件，缺一不可。", "source": "WTF 播客"}, {"page": 31, "text": "把目光放远一点，别只盯着眼前的杂音，去看看更大尺度的未来。", "source": "Ashlee Vance 传记"}, {"page": 32, "text": "不要把时间浪费在无意义的寒暄和迎合上，直接去做让你眼睛发亮的事。", "source": "Ashlee Vance 传记"}, {"page": 33, "text": "偶尔跳出来审视自己：你的想法真的是你想出来的，还是被你每天刷的环境推着走的？", "source": "公开访谈"}, {"page": 34, "text": "把你对这件事的专注度拉到别人无法企及的档位，差别就是这样拉开的。", "source": "Ashlee Vance 传记"}, {"page": 35, "text": "不要因为前三次都炸了，就放弃第四次点火。", "source": "SpaceX 历程"}, {"page": 36, "text": "把你的真实想法直接说出来，私下想的和公开说的保持一致，能省掉无数内耗。", "source": "2026 · 公开证词"}, {"page": 37, "text": "打败一个又一个棘手的关卡，本身就是人生最好的隐喻。", "source": "Joe Rogan 播客"}, {"page": 38, "text": "如果一个计划看起来太舒服、太轻松，大概率是你把目标定低了。", "source": "工厂会议"}, {"page": 39, "text": "真正的瓶颈永远只有一个，找到它，把其他次要问题先晾在一边。", "source": "2023 · Isaacson 传记"}, {"page": 40, "text": "把复杂度当成敌人，每多一个不必要的零件，就多一分出错的概率。", "source": "五步算法"}, {"page": 41, "text": "行动速度本身就是一种信息收集——先跑起来，真实反馈比纸上推演准确得多。", "source": "公开访谈"}, {"page": 42, "text": "别只想着防守，去造一个让旧规则自动失效的新东西。", "source": "Tesla Master Plan"}, {"page": 43, "text": "当你觉得走投无路时，把假设全擦掉，在白纸上重新画一遍。", "source": "第一性原理访谈"}, {"page": 44, "text": "能自己摸到底层逻辑的事，就不要完全外包给别人替你判断。", "source": "Ashlee Vance 传记"}, {"page": 45, "text": "用最硬核的现实检验你的想法，而不是用最动听的故事安慰自己。", "source": "工厂会议"}, {"page": 46, "text": "如果时间表看起来很疯狂，逼自己想想：把十年压缩成一年，需要删掉哪些废话？", "source": "极端时间压缩原则"}, {"page": 47, "text": "扩大你的认知边界，好让你知道接下来该向世界提出什么更好的问题。", "source": "公开访谈"}, {"page": 48, "text": "与其焦虑未来会不会变坏，不如亲手去造一个让你兴奋的未来。", "source": "公开演讲"}]}];
+    let activeBookIdx = 0;
+    let BOOK_TITLE = BOOKS[0].title;
+    let ENTRIES = BOOKS[0].entries;
+
+    let isOpen = false;
+    let currentIdx = 0;
+    let showSource = false;
+    let soundEnabled = true;
+    let isHolding = false;
+    let flutterTimer = null;
+    let flipCleanupTimer = null;
+    let audioCtx = null;
+    const recentIndices = [];
+
+    const els = {
+      book: document.getElementById('bookAssembly'),
+      frontCover: document.getElementById('frontCoverLeaf'),
+      rightSlot: document.getElementById('rightPageSlot'),
+      turningLeaf: document.getElementById('turningLeaf'),
+      hint: document.getElementById('hintText'),
+      coverCta: document.getElementById('coverCta'),
+      leftLabel: document.getElementById('leftPageLabel'),
+      leftFolio: document.getElementById('leftPageFolio'),
+      backLabel: document.getElementById('backCoverPageLabel'),
+      backFolio: document.getElementById('backCoverFolio'),
+      answerText: document.getElementById('answerText'),
+      rightFolio: document.getElementById('rightPageFolio'),
+      turnFrontText: document.getElementById('turnFrontText'),
+      turnFrontFolio: document.getElementById('turnFrontFolio'),
+      turnBackLabel: document.getElementById('turnBackLabel'),
+      turnBackFolio: document.getElementById('turnBackFolio'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      mainBtn: document.getElementById('mainActionBtn'),
+      closeBtn: document.getElementById('closeBtn'),
+      shareBtn: document.getElementById('shareBtn'),
+      copyBtn: document.getElementById('copyBtn'),
+      sourceBtn: document.getElementById('sourceBtn'),
+      sourcePill: document.getElementById('sourcePill'),
+      soundToggle: document.getElementById('soundToggle'),
+      shareModal: document.getElementById('shareModal'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalCloseBtn: document.getElementById('modalCloseBtn'),
+      modalPreviewImg: document.getElementById('modalPreviewImg'),
+      modalSourceToggle: document.getElementById('modalSourceToggle'),
+      modalCopyImgBtn: document.getElementById('modalCopyImgBtn'),
+      modalDownloadBtn: document.getElementById('modalDownloadBtn'),
+      modalCopyBtn: document.getElementById('modalCopyBtn'),
+    };
+
+    function pad(n) { return String(n).padStart(3, '0'); }
+
+    function ensureAudio() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playPaperSound(type) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const duration = type === 'flutter' ? 0.036 : 0.14;
+      const len = Math.max(1, Math.floor(ctx.sampleRate * duration));
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        const t = i / len;
+        data[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(t * Math.PI), 0.8);
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(type === 'flutter' ? 1850 + Math.random() * 500 : 1100, now);
+      filter.Q.value = 1.2;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(type === 'flutter' ? 0.09 : 0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + duration + 0.01);
+    }
+
+    function pickRandomIdx() {
+      const pool = [];
+      for (let i = 0; i < ENTRIES.length; i++) {
+        if (!recentIndices.includes(i)) pool.push(i);
+      }
+      const list = pool.length ? pool : ENTRIES.map((_, i) => i);
+      const picked = list[Math.floor(Math.random() * list.length)];
+      recentIndices.push(picked);
+      if (recentIndices.length > 6) recentIndices.shift();
+      return picked;
+    }
+
+    function setLeftSlot(item, fallbackIdx) {
+      const pNum = item.page || (fallbackIdx + 1);
+      const folio = pad(pNum);
+      els.leftLabel.textContent = `第 ${pNum} 页`;
+      els.leftFolio.textContent = `— ${folio} —`;
+      els.backLabel.textContent = `第 ${pNum} 页`;
+      els.backFolio.textContent = `— ${folio} —`;
+    }
+
+    function setRightSlot(item, fallbackIdx) {
+      const pNum = item.page || (fallbackIdx + 1);
+      const folio = pad(pNum);
+      els.answerText.textContent = item.text;
+      els.rightFolio.textContent = `p. ${folio}`;
+      els.sourcePill.textContent = item.source ? `第 ${folio} 页出处 · ${item.source}` : `第 ${folio} 页`;
+      els.sourceBtn.classList.toggle('hidden', !isOpen || !item.source);
+    }
+
+    function renderPage(idx, animateDir = null) {
+      const prevIdx = currentIdx;
+      const prevItem = ENTRIES[prevIdx];
+      const nextItem = ENTRIES[idx];
+      currentIdx = idx;
+
+      showSource = false;
+      els.sourcePill.classList.remove('visible');
+      els.copyBtn.textContent = '复制';
+
+      if (animateDir && prevItem && prevIdx !== idx) {
+        if (flipCleanupTimer) clearTimeout(flipCleanupTimer);
+        els.turningLeaf.classList.remove('flip-next', 'flip-prev');
+
+        if (animateDir === 'next') {
+          // 向前翻：翻转页正面印旧答案、背面印新左页；底层右页提前换成新答案，翻转页掀开自然露出，零闪烁！
+          const prevP = prevItem.page || (prevIdx + 1);
+          const nextP = nextItem.page || (idx + 1);
+          els.turnFrontText.textContent = prevItem.text;
+          els.turnFrontFolio.textContent = `p. ${pad(prevP)}`;
+          els.turnBackLabel.textContent = `第 ${nextP} 页`;
+          els.turnBackFolio.textContent = `— ${pad(nextP)} —`;
+
+          setLeftSlot(prevItem, prevIdx);
+          setRightSlot(nextItem, idx);
+        } else {
+          // 向回翻：翻转页背面印旧左页、正面印新答案；底层左页提前换成新左页，翻转页掀开自然落到右边，零闪烁！
+          const prevP = prevItem.page || (prevIdx + 1);
+          const nextP = nextItem.page || (idx + 1);
+          els.turnBackLabel.textContent = `第 ${prevP} 页`;
+          els.turnBackFolio.textContent = `— ${pad(prevP)} —`;
+          els.turnFrontText.textContent = nextItem.text;
+          els.turnFrontFolio.textContent = `p. ${pad(nextP)}`;
+
+          setLeftSlot(nextItem, idx);
+          setRightSlot(prevItem, prevIdx);
+        }
+
+        void els.turningLeaf.offsetWidth;
+        els.turningLeaf.classList.add(animateDir === 'prev' ? 'flip-prev' : 'flip-next');
+
+        flipCleanupTimer = setTimeout(() => {
+          setLeftSlot(nextItem, idx);
+          setRightSlot(nextItem, idx);
+          els.turningLeaf.classList.remove('flip-next', 'flip-prev');
+        }, 650);
+      } else {
+        setLeftSlot(nextItem, idx);
+        setRightSlot(nextItem, idx);
+      }
+
+      els.prevBtn.disabled = currentIdx === 0;
+      els.nextBtn.disabled = currentIdx >= ENTRIES.length - 1;
+    }
+
+    function syncOpenUI() {
+      els.book.classList.toggle('is-open', isOpen);
+      els.prevBtn.classList.toggle('hidden', !isOpen);
+      els.nextBtn.classList.toggle('hidden', !isOpen);
+      els.closeBtn.classList.toggle('hidden', !isOpen);
+      els.shareBtn.classList.toggle('hidden', !isOpen);
+      els.copyBtn.classList.toggle('hidden', !isOpen);
+      const hasSource = Boolean(ENTRIES[currentIdx] && ENTRIES[currentIdx].source);
+      els.sourceBtn.classList.toggle('hidden', !isOpen || !hasSource);
+      els.mainBtn.textContent = isOpen ? '✦ 再寻一页答案' : '✦ 默念并翻开答案';
+      els.hint.textContent = isOpen
+        ? '这一页，留给你刚才心里的那个问题'
+        : '闭上眼睛默念你的问题，按住封面或下方按钮，在直觉停下时松手';
+    }
+
+    function revealRandom() {
+      const next = pickRandomIdx();
+      playPaperSound('turn');
+      if (!isOpen) {
+        isOpen = true;
+        renderPage(next, null);
+        syncOpenUI();
+      } else {
+        renderPage(next, next < currentIdx ? 'prev' : 'next');
+      }
+    }
+
+    function startHold() {
+      if (isHolding) return;
+      isHolding = true;
+      els.mainBtn.textContent = '✦ 松手停在这一页';
+      els.coverCta.textContent = '松手即可停下';
+      els.hint.textContent = '书页翻动中……松手即可停在你的那一页';
+      playPaperSound('flutter');
+      flutterTimer = setInterval(() => playPaperSound('flutter'), 85);
+    }
+
+    function endHold() {
+      if (!isHolding) return;
+      isHolding = false;
+      if (flutterTimer) {
+        clearInterval(flutterTimer);
+        flutterTimer = null;
+      }
+      els.coverCta.textContent = '按住或点击翻开';
+      revealRandom();
+    }
+
+    function closeBook() {
+      if (!isOpen) return;
+      isOpen = false;
+      showSource = false;
+      els.sourcePill.classList.remove('visible');
+      playPaperSound('turn');
+      syncOpenUI();
+    }
+
+    // Bind pointer events for hold-or-click
+    [els.frontCover, els.mainBtn].forEach((el) => {
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        startHold();
+      });
+      el.addEventListener('pointerup', endHold);
+      el.addEventListener('pointerleave', () => { if (isHolding) endHold(); });
+      el.addEventListener('pointercancel', endHold);
+    });
+
+    els.prevBtn.addEventListener('click', () => {
+      if (currentIdx > 0) {
+        playPaperSound('turn');
+        renderPage(currentIdx - 1, 'prev');
+      }
+    });
+
+    els.nextBtn.addEventListener('click', () => {
+      if (currentIdx < ENTRIES.length - 1) {
+        playPaperSound('turn');
+        renderPage(currentIdx + 1, 'next');
+      }
+    });
+
+    els.rightSlot.addEventListener('click', () => {
+      if (isOpen && currentIdx < ENTRIES.length - 1) {
+        playPaperSound('turn');
+        renderPage(currentIdx + 1, 'next');
+      }
+    });
+
+    els.closeBtn.addEventListener('click', closeBook);
+
+    els.sourceBtn.addEventListener('click', () => {
+      showSource = !showSource;
+      els.sourcePill.classList.toggle('visible', showSource);
+    });
+
+    let shareIncludeSource = false;
+    let shareDataUrl = '';
+    let isShareModalOpen = false;
+
+    function buildShareCardDataUrl(item, includeSource) {
+      const pNum = item.page || (currentIdx + 1);
+      const folio = pad(pNum);
+      const W = 900, H = 1200;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      const styles = getComputedStyle(document.documentElement);
+      const coverBg = styles.getPropertyValue('--cover-bg').trim() || '#151E34';
+
+      ctx.fillStyle = coverBg;
+      ctx.fillRect(0, 0, W, H);
+
+      const m = 28, pw = W - m * 2, ph = H - m * 2;
+      const grad = ctx.createRadialGradient(W * 0.5, H * 0.44, 60, W * 0.5, H * 0.5, H * 0.65);
+      grad.addColorStop(0, '#FCF9F1');
+      grad.addColorStop(1, '#F2EAD9');
+      ctx.fillStyle = grad;
+      ctx.fillRect(m, m, pw, ph);
+
+      const spine = ctx.createLinearGradient(m, 0, m + 46, 0);
+      spine.addColorStop(0, 'rgba(30, 20, 10, 0.16)');
+      spine.addColorStop(1, 'rgba(30, 20, 10, 0)');
+      ctx.fillStyle = spine;
+      ctx.fillRect(m, m, 46, ph);
+
+      ctx.strokeStyle = 'rgba(184, 155, 102, 0.62)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(m + 34, m + 34, pw - 68, ph - 68);
+      ctx.strokeStyle = 'rgba(184, 155, 102, 0.28)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(m + 42, m + 42, pw - 84, ph - 84);
+
+      ctx.fillStyle = 'rgba(148, 126, 86, 0.78)';
+      ctx.font = '500 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('THE BOOK OF ANSWERS', W / 2, m + 106);
+
+      ctx.strokeStyle = 'rgba(168, 140, 87, 0.65)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 90, m + 144); ctx.lineTo(W / 2 - 18, m + 144);
+      ctx.moveTo(W / 2 + 18, m + 144); ctx.lineTo(W / 2 + 90, m + 144);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(W / 2, m + 132); ctx.lineTo(W / 2 + 10, m + 144);
+      ctx.lineTo(W / 2, m + 156); ctx.lineTo(W / 2 - 10, m + 144);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(168, 140, 87, 0.18)';
+      ctx.fill();
+      ctx.stroke();
+
+      const quote = item.text;
+      const fontSize = quote.length > 28 ? 40 : quote.length > 18 ? 46 : 52;
+      ctx.font = `500 ${fontSize}px "Noto Serif SC", "Songti SC", "STSong", Georgia, serif`;
+      ctx.fillStyle = '#221D16';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const maxLineW = pw - 190;
+      const lines = [];
+      let cur = '';
+      for (const ch of quote) {
+        if (ctx.measureText(cur + ch).width > maxLineW && cur) {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur) lines.push(cur);
+
+      const lh = fontSize * 1.82;
+      const startY = H / 2 - ((lines.length - 1) * lh) / 2;
+      lines.forEach((line, i) => ctx.fillText(line, W / 2, startY + i * lh));
+
+      ctx.strokeStyle = 'rgba(184, 155, 102, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 36, H - m - 156); ctx.lineTo(W / 2 + 36, H - m - 156);
+      ctx.stroke();
+
+      ctx.fillStyle = '#8F7D60';
+      ctx.font = '500 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+      const metaLine = includeSource && item.source ? `p. ${folio}  ·  ${item.source}` : `p. ${folio}`;
+      ctx.fillText(metaLine, W / 2, H - m - 118);
+
+      ctx.fillStyle = 'rgba(143, 125, 96, 0.72)';
+      ctx.font = '400 18px "Noto Serif SC", "Songti SC", serif';
+      ctx.fillText(BOOK_TITLE, W / 2, H - m - 78);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function openShareModal() {
+      const item = ENTRIES[currentIdx];
+      if (!item) return;
+      const pNum = item.page || (currentIdx + 1);
+      shareIncludeSource = showSource;
+      shareDataUrl = buildShareCardDataUrl(item, shareIncludeSource);
+      els.modalTitle.textContent = `书页分享预览 · p.${pad(pNum)}`;
+      els.modalPreviewImg.src = shareDataUrl;
+      els.modalCopyImgBtn.textContent = '复制图片';
+      els.modalDownloadBtn.textContent = '下载图片';
+      els.modalCopyBtn.textContent = '文字';
+      if (item.source) {
+        els.modalSourceToggle.classList.remove('hidden');
+        els.modalSourceToggle.classList.toggle('active', shareIncludeSource);
+        els.modalSourceToggle.textContent = shareIncludeSource ? `已附带出处：${item.source}` : '卡片附带真实出处';
+      } else {
+        els.modalSourceToggle.classList.add('hidden');
+      }
+      isShareModalOpen = true;
+      els.shareModal.classList.add('open');
+    }
+
+    function closeShareModal() {
+      isShareModalOpen = false;
+      els.shareModal.classList.remove('open');
+    }
+
+    els.shareBtn.addEventListener('click', openShareModal);
+    els.modalCloseBtn.addEventListener('click', closeShareModal);
+    els.shareModal.addEventListener('click', (e) => {
+      if (e.target === els.shareModal) closeShareModal();
+    });
+
+    els.modalSourceToggle.addEventListener('click', () => {
+      const item = ENTRIES[currentIdx];
+      if (!item) return;
+      shareIncludeSource = !shareIncludeSource;
+      shareDataUrl = buildShareCardDataUrl(item, shareIncludeSource);
+      els.modalPreviewImg.src = shareDataUrl;
+      els.modalSourceToggle.classList.toggle('active', shareIncludeSource);
+      els.modalSourceToggle.textContent = shareIncludeSource ? `已附带出处：${item.source}` : '卡片附带真实出处';
+    });
+
+    els.modalCopyImgBtn.addEventListener('click', async () => {
+      if (!shareDataUrl) return;
+      try {
+        if (!navigator.clipboard || typeof window.ClipboardItem === 'undefined') {
+          throw new Error('unsupported');
+        }
+        const res = await fetch(shareDataUrl);
+        const blob = await res.blob();
+        await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })]);
+        els.modalCopyImgBtn.textContent = '已复制图片';
+        setTimeout(() => { els.modalCopyImgBtn.textContent = '复制图片'; }, 1800);
+      } catch {
+        els.modalCopyImgBtn.textContent = '请点下载保存';
+        setTimeout(() => { els.modalCopyImgBtn.textContent = '复制图片'; }, 2200);
+      }
+    });
+
+    els.modalDownloadBtn.addEventListener('click', () => {
+      const item = ENTRIES[currentIdx];
+      if (!item || !shareDataUrl) return;
+      const pNum = item.page || (currentIdx + 1);
+      const link = document.createElement('a');
+      link.download = `${BOOK_TITLE}-p${pad(pNum)}.png`;
+      link.href = shareDataUrl;
+      link.click();
+      els.modalDownloadBtn.textContent = '已保存';
+      setTimeout(() => { els.modalDownloadBtn.textContent = '下载图片'; }, 1800);
+    });
+
+    els.modalCopyBtn.addEventListener('click', () => {
+      const item = ENTRIES[currentIdx];
+      if (!item) return;
+      const pNum = item.page || (currentIdx + 1);
+      const text = `「${item.text}」\n——《${BOOK_TITLE}》p.${pad(pNum)}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      els.modalCopyBtn.textContent = '已复制';
+      setTimeout(() => { els.modalCopyBtn.textContent = '文字'; }, 1600);
+    });
+
+    els.copyBtn.addEventListener('click', () => {
+      const item = ENTRIES[currentIdx];
+      const pNum = item.page || (currentIdx + 1);
+      const text = `「${item.text}」\n——《${BOOK_TITLE}》p.${pad(pNum)}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      els.copyBtn.textContent = '已复制';
+      setTimeout(() => { els.copyBtn.textContent = '复制'; }, 1600);
+    });
+
+    els.soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      els.soundToggle.textContent = soundEnabled ? '音效：开' : '音效：关';
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.repeat) return;
+      if (e.key === 'Escape' && isShareModalOpen) {
+        closeShareModal();
+        return;
+      }
+      if (isShareModalOpen) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        startHold();
+      } else if (e.key === 'ArrowRight' && isOpen && currentIdx < ENTRIES.length - 1) {
+        playPaperSound('turn');
+        renderPage(currentIdx + 1, 'next');
+      } else if (e.key === 'ArrowLeft' && isOpen && currentIdx > 0) {
+        playPaperSound('turn');
+        renderPage(currentIdx - 1, 'prev');
+      } else if (e.key === 'Escape' && isOpen) {
+        closeBook();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        endHold();
+      }
+    });
+
+    // Init first page silently
+    const shelfEls = {
+      section: document.getElementById('shelfSection'),
+      spines: document.getElementById('shelfSpines'),
+      meta: document.getElementById('shelfMeta'),
+      coverOwner: document.getElementById('coverOwner'),
+      coverSub: document.getElementById('coverSub'),
+      footerCount: document.getElementById('footerCount'),
+    };
+
+    function applyBookTheme(themeKey) {
+      const t = THEMES_MAP[themeKey] || THEMES_MAP.navy;
+      const root = document.documentElement.style;
+      root.setProperty('--page-bg', t.page_bg);
+      root.setProperty('--cover-bg', t.cover_bg);
+      root.setProperty('--cover-grad', t.cover_grad);
+      root.setProperty('--cover-border', t.cover_border);
+      root.setProperty('--accent', t.accent);
+      root.setProperty('--accent-soft', t.accent_soft);
+      root.setProperty('--btn-bg', t.btn_bg);
+      root.setProperty('--btn-hover', t.btn_hover);
+      root.setProperty('--btn-text', t.btn_text);
+      root.setProperty('--ribbon-top', t.ribbon_top);
+      root.setProperty('--ribbon-mid', t.ribbon_mid);
+      root.setProperty('--ribbon-bot', t.ribbon_bot);
+      document.body.className = 'theme-' + themeKey;
+    }
+
+    function updateShelfMeta(idx) {
+      const b = BOOKS[idx] || BOOKS[activeBookIdx];
+      if (!b || !shelfEls.meta) return;
+      shelfEls.meta.textContent = `${b.title} · ${b.tagline || '默念所惑 · 随缘翻开'} · ${b.entries.length} 页`;
+    }
+
+    function selectBookFromShelf(idx) {
+      if (idx === activeBookIdx) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (isOpen) {
+        isOpen = false;
+        els.book.classList.remove('is-open');
+      }
+      activeBookIdx = idx;
+      const b = BOOKS[idx];
+      BOOK_TITLE = b.title;
+      ENTRIES = b.entries;
+      recentIndices.length = 0;
+      currentIdx = 0;
+      showSource = false;
+      document.title = b.title;
+      applyBookTheme(b.theme);
+      if (shelfEls.coverOwner) {
+        shelfEls.coverOwner.textContent = b.owner ? `${b.owner}的` : '';
+        shelfEls.coverOwner.style.display = b.owner ? '' : 'none';
+      }
+      if (shelfEls.coverSub) {
+        shelfEls.coverSub.textContent = b.tagline || '默念所惑 · 随缘翻开';
+      }
+      if (shelfEls.footerCount) {
+        shelfEls.footerCount.textContent = `共收录 ${b.entries.length} 页真实原话 · 桌面端可按住 Space 寻觅答案`;
+      }
+      renderPage(0, null);
+      syncOpenUI();
+      renderShelf();
+      playPaperSound('turn');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderShelf() {
+      if (!shelfEls.section || !shelfEls.spines || BOOKS.length <= 1) return;
+      shelfEls.section.classList.remove('hidden');
+      updateShelfMeta(activeBookIdx);
+      const heights = [198, 208, 192, 202, 212, 196];
+      const widths = [48, 46, 44, 44, 48, 44];
+      shelfEls.spines.innerHTML = '';
+
+      const leftEnd = document.createElement('div');
+      leftEnd.className = 'shelf-bookend';
+      shelfEls.spines.appendChild(leftEnd);
+
+      BOOKS.forEach((b, idx) => {
+        const t = THEMES_MAP[b.theme] || THEMES_MAP.navy;
+        const isLight = b.theme === 'linen';
+        const isSelected = idx === activeBookIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spine-btn' + (isSelected ? ' active' : '');
+        btn.style.width = widths[idx % widths.length] + 'px';
+        btn.style.height = heights[idx % heights.length] + 'px';
+        btn.title = `取下《${b.title}》`;
+        const nameSize = (b.owner || '答案').length >= 4 ? '12.5px' : '14.5px';
+        const nameColor = isLight ? '#4A371D' : '#F3DEAA';
+        btn.innerHTML = `
+          <div class="spine-pages-top"></div>
+          <div class="spine-body" style="background-color:${t.cover_bg};background-image:linear-gradient(90deg,rgba(0,0,0,0.28) 0%,rgba(255,255,255,0.09) 22%,rgba(255,255,255,0.02) 55%,rgba(0,0,0,0.34) 100%),${t.cover_grad};border-color:${t.cover_border};">
+            <div class="spine-bands">
+              <div class="spine-band-thick" style="background:${t.accent};"></div>
+              <div class="spine-band-thin" style="background:${t.accent};"></div>
+            </div>
+            <span class="spine-name serif" style="font-size:${nameSize};color:${nameColor};">${b.owner || '答案'}</span>
+            <div class="spine-bands" style="align-items:center;gap:4px;">
+              <span class="spine-count mono" style="color:${t.accent_soft};">${isSelected ? '●' : b.entries.length}</span>
+              <div class="spine-band-thin" style="width:100%;background:${t.accent};"></div>
+              <div class="spine-band-thick" style="width:100%;background:${t.accent};"></div>
+            </div>
+          </div>
+        `;
+        btn.addEventListener('mouseenter', () => updateShelfMeta(idx));
+        btn.addEventListener('mouseleave', () => updateShelfMeta(activeBookIdx));
+        btn.addEventListener('click', () => selectBookFromShelf(idx));
+        shelfEls.spines.appendChild(btn);
+      });
+
+      const rightEnd = document.createElement('div');
+      rightEnd.className = 'shelf-bookend right';
+      shelfEls.spines.appendChild(rightEnd);
+    }
+
+    if (shelfEls.coverOwner && !BOOKS[0].owner) {
+      shelfEls.coverOwner.style.display = 'none';
+    }
+    renderPage(0, null);
+    syncOpenUI();
+    renderShelf();
+  </script>
+</body>
+</html>
